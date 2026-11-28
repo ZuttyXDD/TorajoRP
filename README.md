@@ -1,50 +1,55 @@
-# TorajoRP — Site de downloads
+# TorajoRP — Site oficial
 
-Site estático compatível com GitHub Pages. Não usa PHP, Node.js no servidor ou banco de dados.
+Site único do TorajoRP: a seção de downloads aparece primeiro; abaixo ficam os Termos de Serviço e a Política de Privacidade.
 
 ## Estrutura
 
 - `index.html`, `style.css`, `app.js`, `config.js`: site.
-- `assets/logo.png`: logo enviada para o projeto.
-- `ANDROID/`: coloque aqui os APKs Android.
-- `PC/`: coloque aqui os ZIPs para PC.
+- `assets/logo.png`: logo.
+- `ANDROID/`: APKs Android.
+- `PC/`: arquivos ZIP para Windows.
+- `termos-de-servico.txt`: cópia para download dos Termos de Serviço.
+- `politica-de-privacidade.txt`: cópia para download da Política de Privacidade.
 
-## Padrão obrigatório dos nomes
+## Downloads automáticos
 
-O site só mostra arquivos cujos nomes terminam exatamente nestes padrões:
+O site consulta a GitHub Contents API para listar as pastas `ANDROID` e `PC` do repositório configurado em `config.js`. O site não precisa estar hospedado no mesmo domínio do repositório.
 
-- Android: `TorajoRP-V0.8.0 For android 11-16.apk`
-- PC: `TorajoRP-V0.8.0.zip`
+O site procura arquivos `.apk` dentro de `ANDROID/` e arquivos `.zip` dentro de `PC/`. O nome precisa conter uma versão com três partes numéricas, como `0.8.0` ou `V1.2.3`. Exemplos: `TorajoRP-V0.8.0 For android 11-16.apk` e `TorajoRP-V0.8.0.zip`. A busca considera também subpastas dentro de ANDROID e PC. Os downloads apontam para os arquivos do repositório no GitHub.
 
-A versão deve ter três partes numéricas (`major.minor.patch`). O texto antes de `V` pode variar.
+O `config.js` deve apontar para o repositório público que realmente contém as builds (não necessariamente o repositório do site). O site consulta a árvore completa da branch e procura arquivos nas pastas `ANDROID/` e `PC/`, inclusive em subpastas. Se `branch` ficar vazio, a branch padrão é detectada automaticamente.
 
-Exemplos válidos:
-- `TorajoRP-V1.2.3 For android 11-16.apk`
-- `TorajoRP-V0.8.0 For android 11-16.apk`
-- `TorajoRP-V1.2.3.zip`
+## Testar localmente
 
-Exemplos inválidos:
-- `TorajoRP-V1.2 For android 11-16.apk`
-- `TorajoRP-V1.2.3.apk`
-- `TorajoRP-V1.2.3 For android 11-16.zip`
-- `TorajoRP-V1.2.3.rar`
+Não abra `index.html` diretamente com `file://`. Inicie um servidor local na pasta do site.
 
-## Como o site encontra os arquivos
+Com Python instalado, abra o terminal nesta pasta e execute:
 
-No GitHub Pages padrão (`https://USUARIO.github.io/REPOSITORIO/`), o site detecta automaticamente o usuário e o repositório pela URL e consulta a GitHub Contents API para listar as pastas `ANDROID` e `PC`. Arquivos fora do padrão são ignorados. A versão é extraída do nome do arquivo e exibida como `Versão: x.x.x`.
+```bash
+python -m http.server 8000
+```
 
-Se uma pasta não tiver nenhum arquivo válido, a lista mostra `Nenhuma build disponível.`
+Depois acesse:
 
-Se o site estiver em um domínio personalizado, abra `config.js` e preencha `owner` e `repo` com o usuário e o repositório públicos do GitHub. `branch` é opcional; vazio usa a branch padrão do repositório.
+`http://localhost:8000`
+
+A listagem de builds ainda consulta o repositório público no GitHub, então é necessário estar conectado à internet. Os documentos, imagens, CSS e navegação funcionam a partir dos arquivos locais.
+
+Também pode usar a extensão Live Server do VS Code.
 
 ## Publicar no GitHub Pages
 
-1. Envie todos os arquivos e pastas deste projeto para a raiz de um repositório GitHub público.
+1. Envie o conteúdo desta pasta para a raiz do repositório público usado pelo GitHub Pages.
 2. No GitHub, abra **Settings → Pages**.
-3. Em **Build and deployment**, selecione **Deploy from a branch**.
-4. Selecione a branch principal (por exemplo, `main`) e a pasta `/ (root)`.
-5. Salve e aguarde o endereço do Pages aparecer.
+3. Em **Build and deployment**, selecione **Deploy from a branch**, branch `main` e pasta `/ (root)`.
+4. Salve e aguarde a publicação.
 
-Depois, basta adicionar novas builds às pastas correspondentes e fazer `git push`. O site detecta os arquivos ao recarregar a página.
+## Usar o domínio próprio
 
-**Nota:** a consulta usa a API pública do GitHub e está sujeita ao limite de requisições não autenticadas do GitHub. Para um repositório público com acessos normais, isso costuma ser suficiente.
+Depois de registrar `torajorp.com.br`, configure o domínio personalizado em **Settings → Pages → Custom domain** no repositório do site. O GitHub Pages informará os registros DNS necessários. Configure exatamente esses registros no provedor DNS do domínio e aguarde a validação/HTTPS.
+
+Não foi incluído um arquivo `CNAME` nesta versão porque o domínio ainda precisa ser configurado no GitHub Pages. Depois de adicionar o domínio nas configurações do Pages, o GitHub cria/gerencia esse arquivo.
+
+## Importante
+
+Os documentos foram incorporados a partir dos arquivos fornecidos, sem revisão jurídica nem alteração do conteúdo. Antes da publicação, a responsável legal deve confirmar que a Política de Privacidade e os Termos continuam correspondendo ao funcionamento real do jogo, especialmente quando o sistema de contas e e-mails for implementado.

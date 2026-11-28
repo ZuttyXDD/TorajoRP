@@ -2,25 +2,30 @@
   "use strict";
 
   const config = window.TORAJO_DOWNLOAD_CONFIG || {};
-  const pathParts = window.location.pathname.split("/").filter(Boolean);
-  const isGithubPagesHost = window.location.hostname.endsWith(".github.io");
-  const inferredOwner = isGithubPagesHost
-    ? window.location.hostname.replace(/\.github\.io$/i, "")
-    : "";
-  const inferredRepo = isGithubPagesHost
-    ? (pathParts[0] || inferredOwner + ".github.io")
-    : "";
+  const owner = String(config.owner || "").trim();
+  const repo = String(config.repo || "").trim();
+  const configuredBranch = String(config.branch || "").trim();
 
-  const owner = config.owner || inferredOwner;
-  const repo = config.repo || inferredRepo;
-  const branch = config.branch || "";
+  const year = document.getElementById("year");
+  if (year) year.textContent = new Date().getFullYear();
 
-  document.getElementById("year").textContent = new Date().getFullYear();
-
+  // Aceita nomes como "TorajoRP-V0.8.0.apk", "TorajoRP V0.8.0 For android 11-16.apk"
+  // e "TorajoRP-v1.2.3-Windows.zip".
   const rules = {
-    android: /^.+V(\d+\.\d+\.\d+) For android 11-16\.apk$/i,
-    pc: /^.+V(\d+\.\d+\.\d+)\.zip$/i
+    android: /\.apk$/i,
+    pc: /\.zip$/i
   };
+
+  function safeText(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    })[char]);
+  }
+
+  function extractVersion(name) {
+    const matches = [...String(name).matchAll(/(?:^|[^0-9])v?(\d+\.\d+\.\d+)(?=[^0-9]|$)/ig)];
+    return matches.length ? matches[matches.length - 1][1] : null;
+  }
 
   function compareVersions(a, b) {
     const av = a.version.split(".").map(Number);
@@ -31,16 +36,12 @@
     return a.name.localeCompare(b.name);
   }
 
-  function safeText(value) {
-    return String(value).replace(/[&<>"']/g, char => ({
-      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-    })[char]);
-  }
-
-  function renderBuilds(targetId, builds, platform) {
+  function renderBuilds(targetId, builds) {
     const target = document.getElementById(targetId);
+    if (!target) return;
+
     if (!builds.length) {
-      target.innerHTML = '<p class="empty">Nenhuma build disponível.</p>';
+      target.innerHTML = '<p class="empty">Nenhuma build encontrada nesta pasta. Confira os arquivos e os caminhos ANDROID/ e PC/ no repositório configurado.</p>';
       return;
     }
 
@@ -50,55 +51,99 @@
           <p class="build-name">${safeText(build.name)}</p>
           <p class="build-version">Versão: ${safeText(build.version)}</p>
         </div>
-        <a class="download-link" href="${safeText(build.url)}" download>
-          Baixar
-        </a>
+        <a class="download-link" href="${safeText(build.url)}" target="_blank" rel="noopener">Baixar</a>
       </div>
     `).join("");
   }
 
-  async function loadFolder(folder, platform) {
-    if (!owner || !repo) {
-      throw new Error("Configure owner e repo em config.js para este domínio.");
-    }
-
-    const refPart = branch ? `?ref=${encodeURIComponent(branch)}` : "";
-    const apiUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${folder}${refPart}`;
-    const response = await fetch(apiUrl, {
+  async function githubApi(path) {
+    const response = await fetch(`https://api.github.com${path}`, {
       headers: { "Accept": "application/vnd.github+json" }
     });
-
-    if (response.status === 404) return [];
     if (!response.ok) {
-      throw new Error(`GitHub API respondeu HTTP ${response.status}.`);
+      let detail = "";
+      try {
+        const body = await response.json();
+        if (body && body.message) detail = ` ${body.message}`;
+      } catch (_) {}
+      if (response.status === 403) {
+        throw new Error("O GitHub limitou temporariamente as consultas. Tente novamente mais tarde.");
+      }
+      if (response.status === 404) {
+        throw new Error(`Repositório, branch ou caminho não encontrado no GitHub (${path}). Confira owner, repo, branch e as pastas ANDROID/PC em config.js.`);
+      }
+      throw new Error(`GitHub API respondeu HTTP ${response.status}.${detail}`);
+    }
+    return response.json();
+  }
+
+  async function loadBuilds() {
+    if (!owner || !repo) {
+      throw new Error("Preencha owner e repo no config.js. Exemplo: owner: \"SeuUsuario\", repo: \"RepositorioDasBuilds\".");
     }
 
-    const entries = await response.json();
-    if (!Array.isArray(entries)) return [];
+    let branch = configuredBranch;
+    if (!branch) {
+      const repoInfo = await githubApi(`/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`);
+      branch = repoInfo.default_branch;
+    }
+    if (!branch) throw new Error("Não foi possível identificar a branch do repositório.");
 
-    return entries
-      .filter(entry => entry.type === "file" && typeof entry.name === "string")
-      .map(entry => {
-        const match = entry.name.match(rules[platform]);
-        if (!match || !entry.download_url) return null;
-        return { name: entry.name, version: match[1], url: entry.download_url };
-      })
-      .filter(Boolean);
+    const tree = await githubApi(`/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/git/trees/${encodeURIComponent(branch)}?recursive=1`);
+    if (!Array.isArray(tree.tree)) {
+      throw new Error("O GitHub não retornou a lista de arquivos do repositório.");
+    }
+
+    const builds = { android: [], pc: [] };
+    for (const entry of tree.tree) {
+      if (entry.type !== "blob" || !entry.path) continue;
+
+      const parts = entry.path.split("/");
+      if (parts.length < 2) continue;
+
+      const folder = parts[0].toUpperCase();
+      const name = parts[parts.length - 1];
+      const version = extractVersion(name);
+      if (!version) continue;
+
+      if (folder === "ANDROID" && rules.android.test(name)) {
+        builds.android.push({
+          name,
+          version,
+          url: `https://raw.githubusercontent.com/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/${encodeURIComponent(branch)}/${entry.path.split("/").map(encodeURIComponent).join("/")}`
+        });
+      } else if (folder === "PC" && rules.pc.test(name)) {
+        builds.pc.push({
+          name,
+          version,
+          url: `https://raw.githubusercontent.com/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/${encodeURIComponent(branch)}/${entry.path.split("/").map(encodeURIComponent).join("/")}`
+        });
+      }
+    }
+
+    if (tree.truncated) {
+      console.warn("A árvore do repositório foi truncada pelo GitHub; alguns arquivos podem não aparecer.");
+    }
+    return builds;
   }
 
   async function start() {
+    const targets = ["android-list", "pc-list"];
     try {
-      const [android, pc] = await Promise.all([
-        loadFolder("ANDROID", "android"),
-        loadFolder("PC", "pc")
-      ]);
-      renderBuilds("android-list", android, "android");
-      renderBuilds("pc-list", pc, "pc");
+      for (const id of targets) {
+        const target = document.getElementById(id);
+        if (target) target.innerHTML = '<p class="loading">Procurando builds no GitHub...</p>';
+      }
+      const builds = await loadBuilds();
+      renderBuilds("android-list", builds.android);
+      renderBuilds("pc-list", builds.pc);
     } catch (error) {
       console.error("Falha ao carregar builds do TorajoRP:", error);
       const message = safeText(error && error.message ? error.message : "Erro desconhecido.");
-      document.getElementById("android-list").innerHTML = `<p class="error">Não foi possível carregar as builds. ${message}</p>`;
-      document.getElementById("pc-list").innerHTML = `<p class="error">Não foi possível carregar as builds. ${message}</p>`;
+      for (const id of targets) {
+        const target = document.getElementById(id);
+        if (target) target.innerHTML = `<p class="error">Não foi possível carregar as builds.<br>${message}</p>`;
+      }
     }
   }
 

@@ -1,7 +1,5 @@
-// Configuração opcional para GitHub Pages.
-// Em páginas padrão (usuario.github.io ou usuario.github.io/repositorio),
-// o proprietário e o repositório são detectados automaticamente.
-// Se usar domínio personalizado, preencha owner e repo manualmente.
+// Repositório público que guarda os APKs e ZIPs.
+// Se o nome do repositório de downloads for diferente, altere "repo".
 window.TORAJO_DOWNLOAD_CONFIG = {
   owner: "ZuttyXDD",
   repo: "TorajoRP",

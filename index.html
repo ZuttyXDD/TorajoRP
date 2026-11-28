@@ -3,66 +3,348 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#262626">
-  <meta name="description" content="Baixe as versões disponíveis de TorajoRP para Android e PC.">
-  <title>TorajoRP — Downloads</title>
+  <meta name="theme-color" content="#202124">
+  <meta name="description" content="Site oficial do TorajoRP. Baixe o jogo e consulte os Termos de Serviço e a Política de Privacidade.">
+  <title>TorajoRP — Site Oficial</title>
   <link rel="icon" type="image/png" href="assets/logo.png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="./" aria-label="TorajoRP início">
+    <a class="brand" href="#inicio" aria-label="TorajoRP início">
       <img src="assets/logo.png" alt="Logo do TorajoRP">
-      <span>Torajo<span class="green">RP</span></span>
+      <span>Torajo<span class="accent">RP</span></span>
     </a>
-    <span class="top-label">CENTRAL DE DOWNLOADS</span>
+    <nav class="top-nav" aria-label="Navegação principal">
+      <a class="top-link" href="#download">Download</a>
+      <a class="top-link" href="#termos-servico">Termos de Serviço</a>
+      <a class="top-link" href="#termos-privacidade">Termos de Privacidade</a>
+    </nav>
   </header>
 
-  <main>
+  <main id="inicio">
     <section class="hero">
+      <div class="hero-glow"></div>
       <img class="hero-logo" src="assets/logo.png" alt="Logo do TorajoRP">
-      <p class="eyebrow">O SEU MUNDO, DO SEU JEITO</p>
-      <h1>Baixe o <span>TorajoRP</span></h1>
-      <p class="intro">Escolha sua plataforma e baixe a build mais recente disponível.</p>
+      <p class="eyebrow">TATUMELO STUDIOS APRESENTA</p>
+      <h1>Torajo<span>RP</span></h1>
+      <p class="hero-description">Seu mundo, do seu jeito. Baixe o jogo e confira as informações oficiais do TorajoRP.</p>
+      <div class="hero-actions">
+        <a class="cta" href="#download">Baixar o jogo ↓</a>
+        <a class="cta secondary" href="#termos-servico">Termos de Serviço</a>
+        <a class="cta secondary" href="#termos-privacidade">Política de Privacidade</a>
+      </div>
     </section>
 
-    <section class="downloads" aria-label="Downloads disponíveis">
-      <article class="download-card" id="android-card">
-        <div class="card-heading">
-          <div class="platform-icon" aria-hidden="true">A</div>
-          <div>
-            <p class="platform-kicker">MOBILE</p>
-            <h2>Android</h2>
+    <section class="download-section" id="download" aria-label="Downloads disponíveis">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">ESCOLHA SUA PLATAFORMA</p>
+          <h2>Download</h2>
+          <p class="section-subtitle">Baixe a versão mais recente disponível para sua plataforma.</p>
+        </div>
+      </div>
+      <div class="downloads">
+        <article class="download-card" id="android-card">
+          <div class="card-heading">
+            <div class="platform-icon" aria-hidden="true">A</div>
+            <div><p class="platform-kicker">MOBILE</p><h3>Android</h3></div>
           </div>
-        </div>
-        <p class="requirements">APK · Android 11–16</p>
-        <div id="android-list" class="build-list" aria-live="polite">
-          <p class="loading">Carregando builds...</p>
-        </div>
-      </article>
-
-      <article class="download-card" id="pc-card">
-        <div class="card-heading">
-          <div class="platform-icon pc-icon" aria-hidden="true">PC</div>
-          <div>
-            <p class="platform-kicker">DESKTOP</p>
-            <h2>PC</h2>
+          <p class="requirements">APK · Android 11–16</p>
+          <div id="android-list" class="build-list" aria-live="polite"><p class="loading">Carregando builds...</p></div>
+        </article>
+        <article class="download-card" id="pc-card">
+          <div class="card-heading">
+            <div class="platform-icon pc-icon" aria-hidden="true">PC</div>
+            <div><p class="platform-kicker">DESKTOP</p><h3>PC</h3></div>
           </div>
-        </div>
-        <p class="requirements">ZIP · Windows</p>
-        <div id="pc-list" class="build-list" aria-live="polite">
-          <p class="loading">Carregando builds...</p>
-        </div>
-      </article>
+          <p class="requirements">ZIP · Windows</p>
+          <div id="pc-list" class="build-list" aria-live="polite"><p class="loading">Carregando builds...</p></div>
+        </article>
+      </div>
+      <p class="footnote">As versões são identificadas automaticamente pelos nomes dos arquivos nas pastas ANDROID e PC do repositório.</p>
     </section>
 
-    <p class="footnote">As versões exibidas são detectadas automaticamente pelos nomes dos arquivos nas pastas de cada plataforma.</p>
+    <section class="policy-section" id="termos-servico">
+      <div class="section-heading">
+        <div><p class="eyebrow">REGRAS DE UTILIZAÇÃO</p><h2>Termos de Serviço</h2>
+        <p class="section-subtitle">Regras para jogar, utilizar o multiplayer e interagir com os recursos do TorajoRP.</p></div>
+        <a class="document-download" href="termos-de-servico.txt" download>Baixar TXT ↗</a>
+      </div>
+      <article class="policy-card"><pre class="document-text">TERMOS DE SERVIÇO DO TORA​​JORP
+Última atualização: 22 de novembro de 2026
+
+Estes Termos de Serviço estabelecem regras gerais para utilização do jogo TorajoRP, desenvolvido e disponibilizado pela TatuMelo Studios. Leia este documento com atenção. Se você não concordar com as regras, não utilize os recursos do jogo. Crianças e adolescentes devem utilizar o jogo com orientação de seus pais ou responsáveis.
+
+1. SOBRE O JOGO
+
+TorajoRP é um jogo que pode oferecer funcionalidades offline e recursos online de multiplayer. Recursos, personagens, modos, eventos e funcionalidades podem mudar, ser adicionados ou removidos ao longo do desenvolvimento.
+
+2. ACEITAÇÃO E USUÁRIOS MENORES DE IDADE
+
+Ao selecionar “Aceitar e continuar” ou utilizar o jogo após a apresentação destes Termos, o usuário confirma que teve a oportunidade de ler o documento. Se o usuário for menor de idade, seu pai, mãe ou responsável legal deve orientar e supervisionar o uso e, quando necessário, realizar ou autorizar a aceitação em seu nome. Se o responsável não concordar com estes Termos, o usuário não deverá utilizar o jogo.
+
+3. REGRAS DE CONDUTA NO MULTIPLAYER
+
+Ao utilizar salas multiplayer, o jogador concorda em:
+• respeitar os demais participantes;
+• não utilizar nomes de usuário ofensivos, discriminatórios, ameaçadores ou que imitem outra pessoa com intenção de enganar;
+• não enviar, transmitir ou divulgar dados pessoais próprios ou de terceiros;
+• não utilizar o jogo para assediar, ameaçar, perseguir, intimidar ou prejudicar outros jogadores;
+• não explorar falhas, interferir deliberadamente nos servidores, tentar acessar salas ou sessões sem autorização, ou comprometer a segurança do serviço;
+• não utilizar programas, modificações ou métodos destinados a trapacear, interromper partidas ou obter vantagens indevidas;
+• não utilizar o multiplayer para atividades ilegais.
+
+4. NOMES, CÓDIGOS DE SALA E SEGURANÇA
+
+O jogador é responsável pelo nome de usuário que escolhe e deve evitar incluir nome completo, telefone, endereço, escola, senhas ou outras informações pessoais. Códigos de sala e informações de conexão devem ser compartilhados apenas com pessoas em quem o jogador confia. Não compartilhe tokens, códigos privados ou outros dados técnicos.
+
+5. DISPONIBILIDADE E ALTERAÇÕES
+
+O jogo e seus recursos são fornecidos conforme sua disponibilidade. O multiplayer depende de conexão à internet e de serviços de terceiros, podendo ficar temporariamente indisponível por manutenção, falhas, atualizações ou fatores fora do controle da TatuMelo Studios. Podemos atualizar, modificar, suspender ou encerrar funcionalidades para manutenção, segurança, melhorias ou outras necessidades do projeto. Não garantimos funcionamento ininterrupto ou compatibilidade com todos os dispositivos.
+
+6. ANÚNCIOS E RECOMPENSAS
+
+O jogo pode exibir anúncios fornecidos por plataformas de terceiros, incluindo Google AdMob. Alguns formatos podem oferecer recompensas opcionais após a visualização completa de um anúncio. A disponibilidade, conteúdo e funcionamento dos anúncios dependem também do fornecedor de publicidade. O jogador não deve clicar em anúncios por engano ou realizar ações que tentem manipular métricas publicitárias. Anúncios e recompensas podem ser alterados ou removidos.
+
+7. PROPRIEDADE INTELECTUAL
+
+O nome TorajoRP, a marca TatuMelo Studios e os elementos originais do jogo pertencem aos respectivos titulares ou são utilizados com autorização, quando aplicável. Estes Termos não transferem ao jogador direitos de propriedade sobre o jogo, seus códigos, artes, músicas, marcas ou demais conteúdos. Não copie, redistribua, venda ou explore comercialmente partes do jogo sem autorização dos titulares, salvo quando permitido pela legislação.
+
+8. SERVIÇOS DE TERCEIROS
+
+O jogo pode depender de serviços externos para hospedagem, conexão multiplayer, publicidade ou outras funções. Esses serviços são operados por seus próprios fornecedores e podem estar sujeitos a termos e políticas próprios. A Política de Privacidade do TorajoRP explica, em documento separado, informações sobre tratamento de dados e serviços utilizados.
+
+9. MEDIDAS EM CASO DE VIOLAÇÃO
+
+Quando houver indícios de violação destas regras, abuso, fraude, risco à segurança ou prejuízo a outros jogadores ou ao serviço, a TatuMelo Studios poderá adotar medidas proporcionais e tecnicamente disponíveis, como limitar o acesso a uma sala, encerrar uma sessão ou restringir funcionalidades. Sempre que possível, a medida considerará a gravidade e as circunstâncias do caso. Não há garantia de que todas as condutas inadequadas possam ser detectadas ou impedidas.
+
+10. LIMITES E RESPONSABILIDADES
+
+O usuário deve manter seu dispositivo e sua conexão em condições adequadas e utilizar o jogo de maneira responsável. Na extensão permitida pela legislação aplicável, a TatuMelo Studios não garante que o jogo estará livre de erros ou interrupções. Nada nestes Termos exclui direitos ou responsabilidades que não possam ser afastados pela legislação aplicável, especialmente os direitos dos consumidores.
+
+11. PRIVACIDADE
+
+O tratamento de informações relacionadas ao jogo, multiplayer e anúncios é descrito na Política de Privacidade, disponível neste mesmo site. Estes Termos devem ser lidos em conjunto com a Política de Privacidade, que é um documento separado.
+
+12. ALTERAÇÕES DESTES TERMOS
+
+Estes Termos podem ser atualizados para refletir mudanças no jogo, nos serviços, nas regras de segurança ou na legislação. A versão vigente será publicada neste site. Se uma alteração exigir nova aceitação, o jogo poderá apresentar novamente a tela de concordância antes de permitir o acesso aos recursos correspondentes.
+
+13. CONTATO
+
+Para dúvidas sobre estes Termos, entre em contato com:
+TatuMelo Studios
+Responsável: ANA CAROLINA FERNANDES
+E-mail: arthur.studios.games@gmail.com</pre></article>
+    </section>
+
+    <section class="policy-section" id="termos-privacidade">
+      <div class="section-heading">
+        <div><p class="eyebrow">TRANSPARÊNCIA E DADOS</p><h2>Termos de Privacidade</h2>
+        <p class="section-subtitle">Como informações relacionadas ao jogo, multiplayer e anúncios são tratadas.</p></div>
+        <a class="document-download" href="politica-de-privacidade.txt" download>Baixar TXT ↗</a>
+      </div>
+      <article class="policy-card"><pre class="document-text">POLÍTICA DE PRIVACIDADE DO TORAJORP Última atualização: 22 de novembro
+de 2026
+
+Esta Política de Privacidade descreve como a TatuMelo Studios trata
+informações relacionadas ao uso do TorajoRP, incluindo seus recursos de
+jogo, partidas multiplayer e anúncios. Ao utilizar o aplicativo, o
+jogador declara estar ciente das práticas descritas neste documento.
+Quando necessário, pais ou responsáveis devem orientar o uso por
+crianças e adolescentes.
+
+1.  RESPONSÁVEL PELO APLICATIVO
+
+Desenvolvedor: TatuMelo Studios Responsável: ANA CAROLINA FERNANDES
+Contato sobre privacidade: arthur.studios.games@gmail.com
+
+2.  INFORMAÇÕES TRATADAS PELO MULTIPLAYER
+
+Quando o jogador utiliza os recursos online, o TorajoRP trata
+informações necessárias para criar e manter as partidas, incluindo:
+
+• Nome de usuário escolhido pelo jogador, limitado a 20 caracteres, para
+identificá-lo dentro da sala. • Código da sala, identificadores de
+jogador e tokens de sessão ou conexão, utilizados para localizar a sala
+e autenticar a conexão. • Nome ou identificação do personagem controlado
+pelo jogador. • Informações de jogo transmitidas durante a partida, como
+posição, movimentos, estado de controle e eventos necessários para
+sincronizar os personagens. • Informações técnicas de conexão
+necessárias para estabelecer e manter a comunicação entre o aplicativo e
+o servidor.
+
+O nome de usuário e os dados de jogo necessários à partida são
+transmitidos ao servidor e podem ser compartilhados com os demais
+participantes da mesma sala, para que cada jogador veja os personagens e
+as ações dos outros.
+
+3.  COMO UTILIZAMOS AS INFORMAÇÕES DO MULTIPLAYER
+
+As informações do multiplayer são utilizadas para: • criar, localizar e
+administrar salas; • permitir a entrada e autenticação dos
+participantes; • identificar os jogadores e seus personagens; •
+transmitir posições, movimentos e eventos em tempo real; • atualizar a
+sala quando jogadores entram, saem ou encerram a partida; • manter a
+segurança, estabilidade e funcionamento técnico do serviço.
+
+4.  ARMAZENAMENTO E RETENÇÃO DOS DADOS DO MULTIPLAYER
+
+As informações necessárias à administração das salas são mantidas
+durante o período necessário ao funcionamento da sessão. O serviço
+utiliza infraestrutura da Cloudflare, incluindo recursos de
+armazenamento e comunicação em tempo real.
+
+As informações temporárias da sala são removidas quando a sessão é
+encerrada, conforme o funcionamento do serviço. As mensagens e eventos
+de jogo são transmitidos aos participantes conectados para sincronizar a
+partida; o TorajoRP não mantém um histórico permanente das movimentações
+dos jogadores como recurso de jogo.
+
+A infraestrutura de hospedagem pode manter registros técnicos de conexão
+e segurança de acordo com suas próprias políticas e prazos de retenção.
+Esses registros podem incluir dados técnicos, como endereço IP. A
+retenção desses registros é administrada pelo provedor de
+infraestrutura.
+
+5.  ANÚNCIOS E GOOGLE ADMOB
+
+O TorajoRP exibe anúncios fornecidos pelo Google AdMob. Os formatos de
+anúncio utilizados podem incluir:
+
+• Anúncios em banner, exibidos em áreas da interface do jogo. • Anúncios
+recompensados, que o jogador pode optar por assistir para receber uma
+recompensa dentro do jogo, como liberar temporariamente personagens
+secundários.
+
+Para fornecer anúncios, limitar fraudes, medir o desempenho e melhorar
+os serviços de publicidade, o Google Mobile Ads SDK pode coletar e
+compartilhar automaticamente determinadas informações do dispositivo e
+da utilização do aplicativo. Conforme a documentação do Google para o
+SDK Android, essas informações podem incluir:
+
+• Endereço IP, que pode ser utilizado para estimar a localização geral
+do dispositivo. • Interações com o aplicativo e anúncios, como
+inicializações, toques e visualizações de vídeos. • Informações de
+diagnóstico e desempenho, como tempo de inicialização, falhas,
+travamentos e consumo de energia. • Identificadores do dispositivo e da
+conta, como o identificador de publicidade do Android, o App Set ID e,
+quando aplicável, outros identificadores relacionados a contas
+conectadas no dispositivo.
+
+Essas informações podem ser utilizadas pelo Google e por seus parceiros
+de publicidade para veicular e medir anúncios, gerar relatórios,
+analisar o desempenho, detectar tráfego inválido e prevenir fraudes. Os
+dados coletados pelo SDK do Google Mobile Ads são criptografados durante
+a transmissão usando TLS, conforme a documentação do Google.
+
+A disponibilidade de anúncios personalizados ou não personalizados e as
+opções de consentimento podem variar conforme a região, a idade do
+usuário, as configurações do dispositivo e os requisitos legais
+aplicáveis. Quando necessário, o aplicativo solicitará ou respeitará as
+escolhas de consentimento aplicáveis. O jogador também pode consultar as
+configurações de privacidade e de identificador de publicidade do
+Android, quando disponíveis.
+
+O Google atua como fornecedor de serviços de publicidade e trata dados
+conforme seus próprios termos e políticas. Para saber mais, consulte a
+Política de Privacidade do Google: https://policies.google.com/privacy
+
+6.  COMPARTILHAMENTO DE INFORMAÇÕES
+
+As informações podem ser compartilhadas nas seguintes situações:
+
+• Com outros jogadores da mesma sala multiplayer, quando necessário para
+exibir nomes, personagens, movimentos e eventos da partida. • Com a
+Cloudflare, como provedora da infraestrutura de hospedagem, comunicação
+e funcionamento do serviço online. • Com o Google e seus parceiros de
+publicidade, por meio do Google AdMob, para fornecer anúncios, medir
+resultados, realizar análises e prevenir fraudes. • Quando necessário
+para cumprir obrigações legais, responder a solicitações válidas de
+autoridades ou proteger os direitos, a segurança e a integridade dos
+jogadores e do serviço.
+
+A TatuMelo Studios não vende diretamente os nomes de usuário ou os dados
+de movimentação das partidas. O compartilhamento realizado pelos
+provedores de infraestrutura e publicidade ocorre conforme os serviços
+utilizados e suas respectivas políticas.
+
+7.  SEGURANÇA DAS INFORMAÇÕES
+
+Adotamos medidas técnicas destinadas a proteger as informações tratadas
+pelo aplicativo e pelo serviço online, incluindo comunicação segura por
+HTTPS e WebSocket seguro (WSS), tokens de sessão e controles para
+limitar o tamanho de determinadas mensagens.
+
+Nenhum método de transmissão ou armazenamento eletrônico é completamente
+seguro. Por isso, não é possível garantir segurança absoluta.
+
+Os jogadores não devem compartilhar códigos de sala privados ou tokens
+de sessão com terceiros.
+
+8.  CRIANÇAS E ADOLESCENTES
+
+O TorajoRP pode ser utilizado por crianças e adolescentes. Recomendamos
+que pais e responsáveis acompanhem o uso do aplicativo e orientem os
+jogadores a não inserir informações pessoais em nomes de usuário ou em
+qualquer conteúdo enviado durante as partidas.
+
+Os anúncios são fornecidos pelo Google AdMob e devem ser configurados de
+acordo com as regras aplicáveis à idade do público, às políticas do
+Google Play e às exigências legais de consentimento e publicidade.
+Quando aplicável, serão utilizadas as configurações e salvaguardas
+exigidas para anúncios destinados a crianças ou a públicos mistos.
+
+Pais ou responsáveis que tenham dúvidas sobre as informações tratadas
+podem entrar em contato pelo endereço indicado nesta política.
+
+9.  DIREITOS DOS TITULARES
+
+Nos termos da legislação aplicável, incluindo a Lei Geral de Proteção de
+Dados Pessoais (LGPD), os titulares de dados e seus representantes
+legais podem solicitar informações sobre o tratamento de dados pessoais
+e exercer os direitos previstos em lei, observadas as condições legais
+aplicáveis.
+
+Para dúvidas ou solicitações relacionadas à privacidade, entre em
+contato: arthur.studios.games@gmail.com
+
+10. SERVIÇOS DE TERCEIROS
+
+O aplicativo utiliza serviços de terceiros necessários ao funcionamento
+do multiplayer e à exibição de anúncios, incluindo:
+
+Cloudflare — infraestrutura de hospedagem, conexão e comunicação do
+serviço online: https://www.cloudflare.com/privacypolicy/
+
+Google AdMob e serviços do Google — fornecimento, medição e análise de
+anúncios: https://policies.google.com/privacy
+
+O uso desses serviços também está sujeito às políticas de privacidade
+dos respectivos fornecedores.
+
+11. ALTERAÇÕES DESTA POLÍTICA
+
+Esta Política de Privacidade poderá ser atualizada para refletir
+mudanças no aplicativo, nos recursos multiplayer, nos anúncios, nos
+serviços de terceiros ou nas exigências legais. A versão vigente será
+disponibilizada por meio do endereço público indicado na página do
+TorajoRP na Google Play.
+
+12. CONTATO
+
+Para dúvidas, solicitações ou assuntos relacionados a esta Política de
+Privacidade, entre em contato com:
+
+TatuMelo Studios Responsável: ANA CAROLINA FERNANDES E-mail:
+arthur.studios.games@gmail.com
+</pre></article>
+    </section>
+    <p class="bottom-note">Os documentos são separados e devem ser lidos em conjunto.</p>
   </main>
 
-  <footer>
-    <span>© <span id="year"></span> TorajoRP</span>
-    <span>Feito para jogar. <b>Feito com cuidado.</b></span>
-  </footer>
+  <footer><span>TORAJORP</span><span>© <span id="year"></span> · Feito pela TatuMelo Studios <b>♥</b></span></footer>
   <script src="config.js"></script>
   <script src="app.js"></script>
 </body>

@@ -1,0 +1,194 @@
+POLÍTICA DE PRIVACIDADE DO TORAJORP Última atualização: 22 de novembro
+de 2026
+
+Esta Política de Privacidade descreve como a TatuMelo Studios trata
+informações relacionadas ao uso do TorajoRP, incluindo seus recursos de
+jogo, partidas multiplayer e anúncios. Ao utilizar o aplicativo, o
+jogador declara estar ciente das práticas descritas neste documento.
+Quando necessário, pais ou responsáveis devem orientar o uso por
+crianças e adolescentes.
+
+1.  RESPONSÁVEL PELO APLICATIVO
+
+Desenvolvedor: TatuMelo Studios Responsável: ANA CAROLINA FERNANDES
+Contato sobre privacidade: arthur.studios.games@gmail.com
+
+2.  INFORMAÇÕES TRATADAS PELO MULTIPLAYER
+
+Quando o jogador utiliza os recursos online, o TorajoRP trata
+informações necessárias para criar e manter as partidas, incluindo:
+
+• Nome de usuário escolhido pelo jogador, limitado a 20 caracteres, para
+identificá-lo dentro da sala. • Código da sala, identificadores de
+jogador e tokens de sessão ou conexão, utilizados para localizar a sala
+e autenticar a conexão. • Nome ou identificação do personagem controlado
+pelo jogador. • Informações de jogo transmitidas durante a partida, como
+posição, movimentos, estado de controle e eventos necessários para
+sincronizar os personagens. • Informações técnicas de conexão
+necessárias para estabelecer e manter a comunicação entre o aplicativo e
+o servidor.
+
+O nome de usuário e os dados de jogo necessários à partida são
+transmitidos ao servidor e podem ser compartilhados com os demais
+participantes da mesma sala, para que cada jogador veja os personagens e
+as ações dos outros.
+
+3.  COMO UTILIZAMOS AS INFORMAÇÕES DO MULTIPLAYER
+
+As informações do multiplayer são utilizadas para: • criar, localizar e
+administrar salas; • permitir a entrada e autenticação dos
+participantes; • identificar os jogadores e seus personagens; •
+transmitir posições, movimentos e eventos em tempo real; • atualizar a
+sala quando jogadores entram, saem ou encerram a partida; • manter a
+segurança, estabilidade e funcionamento técnico do serviço.
+
+4.  ARMAZENAMENTO E RETENÇÃO DOS DADOS DO MULTIPLAYER
+
+As informações necessárias à administração das salas são mantidas
+durante o período necessário ao funcionamento da sessão. O serviço
+utiliza infraestrutura da Cloudflare, incluindo recursos de
+armazenamento e comunicação em tempo real.
+
+As informações temporárias da sala são removidas quando a sessão é
+encerrada, conforme o funcionamento do serviço. As mensagens e eventos
+de jogo são transmitidos aos participantes conectados para sincronizar a
+partida; o TorajoRP não mantém um histórico permanente das movimentações
+dos jogadores como recurso de jogo.
+
+A infraestrutura de hospedagem pode manter registros técnicos de conexão
+e segurança de acordo com suas próprias políticas e prazos de retenção.
+Esses registros podem incluir dados técnicos, como endereço IP. A
+retenção desses registros é administrada pelo provedor de
+infraestrutura.
+
+5.  ANÚNCIOS E GOOGLE ADMOB
+
+O TorajoRP exibe anúncios fornecidos pelo Google AdMob. Os formatos de
+anúncio utilizados podem incluir:
+
+• Anúncios em banner, exibidos em áreas da interface do jogo. • Anúncios
+recompensados, que o jogador pode optar por assistir para receber uma
+recompensa dentro do jogo, como liberar temporariamente personagens
+secundários.
+
+Para fornecer anúncios, limitar fraudes, medir o desempenho e melhorar
+os serviços de publicidade, o Google Mobile Ads SDK pode coletar e
+compartilhar automaticamente determinadas informações do dispositivo e
+da utilização do aplicativo. Conforme a documentação do Google para o
+SDK Android, essas informações podem incluir:
+
+• Endereço IP, que pode ser utilizado para estimar a localização geral
+do dispositivo. • Interações com o aplicativo e anúncios, como
+inicializações, toques e visualizações de vídeos. • Informações de
+diagnóstico e desempenho, como tempo de inicialização, falhas,
+travamentos e consumo de energia. • Identificadores do dispositivo e da
+conta, como o identificador de publicidade do Android, o App Set ID e,
+quando aplicável, outros identificadores relacionados a contas
+conectadas no dispositivo.
+
+Essas informações podem ser utilizadas pelo Google e por seus parceiros
+de publicidade para veicular e medir anúncios, gerar relatórios,
+analisar o desempenho, detectar tráfego inválido e prevenir fraudes. Os
+dados coletados pelo SDK do Google Mobile Ads são criptografados durante
+a transmissão usando TLS, conforme a documentação do Google.
+
+A disponibilidade de anúncios personalizados ou não personalizados e as
+opções de consentimento podem variar conforme a região, a idade do
+usuário, as configurações do dispositivo e os requisitos legais
+aplicáveis. Quando necessário, o aplicativo solicitará ou respeitará as
+escolhas de consentimento aplicáveis. O jogador também pode consultar as
+configurações de privacidade e de identificador de publicidade do
+Android, quando disponíveis.
+
+O Google atua como fornecedor de serviços de publicidade e trata dados
+conforme seus próprios termos e políticas. Para saber mais, consulte a
+Política de Privacidade do Google: https://policies.google.com/privacy
+
+6.  COMPARTILHAMENTO DE INFORMAÇÕES
+
+As informações podem ser compartilhadas nas seguintes situações:
+
+• Com outros jogadores da mesma sala multiplayer, quando necessário para
+exibir nomes, personagens, movimentos e eventos da partida. • Com a
+Cloudflare, como provedora da infraestrutura de hospedagem, comunicação
+e funcionamento do serviço online. • Com o Google e seus parceiros de
+publicidade, por meio do Google AdMob, para fornecer anúncios, medir
+resultados, realizar análises e prevenir fraudes. • Quando necessário
+para cumprir obrigações legais, responder a solicitações válidas de
+autoridades ou proteger os direitos, a segurança e a integridade dos
+jogadores e do serviço.
+
+A TatuMelo Studios não vende diretamente os nomes de usuário ou os dados
+de movimentação das partidas. O compartilhamento realizado pelos
+provedores de infraestrutura e publicidade ocorre conforme os serviços
+utilizados e suas respectivas políticas.
+
+7.  SEGURANÇA DAS INFORMAÇÕES
+
+Adotamos medidas técnicas destinadas a proteger as informações tratadas
+pelo aplicativo e pelo serviço online, incluindo comunicação segura por
+HTTPS e WebSocket seguro (WSS), tokens de sessão e controles para
+limitar o tamanho de determinadas mensagens.
+
+Nenhum método de transmissão ou armazenamento eletrônico é completamente
+seguro. Por isso, não é possível garantir segurança absoluta.
+
+Os jogadores não devem compartilhar códigos de sala privados ou tokens
+de sessão com terceiros.
+
+8.  CRIANÇAS E ADOLESCENTES
+
+O TorajoRP pode ser utilizado por crianças e adolescentes. Recomendamos
+que pais e responsáveis acompanhem o uso do aplicativo e orientem os
+jogadores a não inserir informações pessoais em nomes de usuário ou em
+qualquer conteúdo enviado durante as partidas.
+
+Os anúncios são fornecidos pelo Google AdMob e devem ser configurados de
+acordo com as regras aplicáveis à idade do público, às políticas do
+Google Play e às exigências legais de consentimento e publicidade.
+Quando aplicável, serão utilizadas as configurações e salvaguardas
+exigidas para anúncios destinados a crianças ou a públicos mistos.
+
+Pais ou responsáveis que tenham dúvidas sobre as informações tratadas
+podem entrar em contato pelo endereço indicado nesta política.
+
+9.  DIREITOS DOS TITULARES
+
+Nos termos da legislação aplicável, incluindo a Lei Geral de Proteção de
+Dados Pessoais (LGPD), os titulares de dados e seus representantes
+legais podem solicitar informações sobre o tratamento de dados pessoais
+e exercer os direitos previstos em lei, observadas as condições legais
+aplicáveis.
+
+Para dúvidas ou solicitações relacionadas à privacidade, entre em
+contato: arthur.studios.games@gmail.com
+
+10. SERVIÇOS DE TERCEIROS
+
+O aplicativo utiliza serviços de terceiros necessários ao funcionamento
+do multiplayer e à exibição de anúncios, incluindo:
+
+Cloudflare — infraestrutura de hospedagem, conexão e comunicação do
+serviço online: https://www.cloudflare.com/privacypolicy/
+
+Google AdMob e serviços do Google — fornecimento, medição e análise de
+anúncios: https://policies.google.com/privacy
+
+O uso desses serviços também está sujeito às políticas de privacidade
+dos respectivos fornecedores.
+
+11. ALTERAÇÕES DESTA POLÍTICA
+
+Esta Política de Privacidade poderá ser atualizada para refletir
+mudanças no aplicativo, nos recursos multiplayer, nos anúncios, nos
+serviços de terceiros ou nas exigências legais. A versão vigente será
+disponibilizada por meio do endereço público indicado na página do
+TorajoRP na Google Play.
+
+12. CONTATO
+
+Para dúvidas, solicitações ou assuntos relacionados a esta Política de
+Privacidade, entre em contato com:
+
+TatuMelo Studios Responsável: ANA CAROLINA FERNANDES E-mail:
+arthur.studios.games@gmail.com
