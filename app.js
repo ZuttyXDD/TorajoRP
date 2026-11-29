@@ -1,20 +1,11 @@
 (() => {
   "use strict";
 
-  const config = window.TORAJO_DOWNLOAD_CONFIG || {};
-  const owner = String(config.owner || "").trim();
-  const repo = String(config.repo || "").trim();
-  const configuredBranch = String(config.branch || "").trim();
-
   const year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
 
-  // Aceita nomes como "TorajoRP-V0.8.0.apk", "TorajoRP V0.8.0 For android 11-16.apk"
-  // e "TorajoRP-v1.2.3-Windows.zip".
-  const rules = {
-    android: /\.apk$/i,
-    pc: /\.zip$/i
-  };
+  const EMPTY_MESSAGE =
+    "nenhuma versão disponível, volte quando a gente lançar uma versão para este dispositivo!";
 
   function safeText(value) {
     return String(value).replace(/[&<>"']/g, char => ({
@@ -22,18 +13,35 @@
     })[char]);
   }
 
-  function extractVersion(name) {
-    const matches = [...String(name).matchAll(/(?:^|[^0-9])v?(\d+\.\d+\.\d+)(?=[^0-9]|$)/ig)];
-    return matches.length ? matches[matches.length - 1][1] : null;
+  function normalizeDevice(value) {
+    const device = String(value || "").trim().toLowerCase();
+    if (device === "android") return "android";
+    if (["pc", "windows", "desktop", "computador"].includes(device)) return "pc";
+    return null;
+  }
+
+  function parseVersion(value) {
+    const match = String(value || "").trim().match(/^v?(\d+(?:\.\d+)*)(?:[-+].*)?$/i);
+    return match ? match[1].split(".").map(Number) : null;
   }
 
   function compareVersions(a, b) {
-    const av = a.version.split(".").map(Number);
-    const bv = b.version.split(".").map(Number);
-    for (let i = 0; i < 3; i++) {
-      if (av[i] !== bv[i]) return bv[i] - av[i];
+    const av = parseVersion(a.versao) || [0];
+    const bv = parseVersion(b.versao) || [0];
+    for (let i = 0; i < Math.max(av.length, bv.length); i++) {
+      const left = av[i] ?? 0;
+      const right = bv[i] ?? 0;
+      if (left !== right) return right - left;
     }
-    return a.name.localeCompare(b.name);
+    return String(a.nome).localeCompare(String(b.nome), "pt-BR");
+  }
+
+  function validDownloadLink(value) {
+    try {
+      return new URL(String(value || "")).protocol === "https:";
+    } catch (_) {
+      return false;
+    }
   }
 
   function renderBuilds(targetId, builds) {
@@ -41,88 +49,52 @@
     if (!target) return;
 
     if (!builds.length) {
-      target.innerHTML = '<p class="empty">Nenhuma build encontrada nesta pasta. Confira os arquivos e os caminhos ANDROID/ e PC/ no repositório configurado.</p>';
+      target.innerHTML = `<p class="empty">${EMPTY_MESSAGE}</p>`;
       return;
     }
 
-    target.innerHTML = builds.sort(compareVersions).map(build => `
+    target.innerHTML = [...builds].sort(compareVersions).map(build => `
       <div class="build-item">
         <div class="build-info">
-          <p class="build-name">${safeText(build.name)}</p>
-          <p class="build-version">Versão: ${safeText(build.version)}</p>
+          <p class="build-name">${safeText(build.nome)}</p>
+          <p class="build-version">Versão: ${safeText(build.versao)}</p>
         </div>
-        <a class="download-link" href="${safeText(build.url)}" target="_blank" rel="noopener">Baixar</a>
+        <a class="download-link" href="${safeText(build.link)}"
+           target="_blank" rel="noopener noreferrer">Baixar</a>
       </div>
     `).join("");
   }
 
-  async function githubApi(path) {
-    const response = await fetch(`https://api.github.com${path}`, {
-      headers: { "Accept": "application/vnd.github+json" }
-    });
-    if (!response.ok) {
-      let detail = "";
-      try {
-        const body = await response.json();
-        if (body && body.message) detail = ` ${body.message}`;
-      } catch (_) {}
-      if (response.status === 403) {
-        throw new Error("O GitHub limitou temporariamente as consultas. Tente novamente mais tarde.");
-      }
-      if (response.status === 404) {
-        throw new Error(`Repositório, branch ou caminho não encontrado no GitHub (${path}). Confira owner, repo, branch e as pastas ANDROID/PC em config.js.`);
-      }
-      throw new Error(`GitHub API respondeu HTTP ${response.status}.${detail}`);
-    }
-    return response.json();
-  }
-
   async function loadBuilds() {
-    if (!owner || !repo) {
-      throw new Error("Preencha owner e repo no config.js. Exemplo: owner: \"SeuUsuario\", repo: \"RepositorioDasBuilds\".");
+    const response = await fetch(`lista.json?v=${Date.now()}`, {
+      cache: "no-store",
+      headers: { "Accept": "application/json" }
+    });
+
+    if (!response.ok) {
+      throw new Error(`Não foi possível carregar lista.json (HTTP ${response.status}).`);
     }
 
-    let branch = configuredBranch;
-    if (!branch) {
-      const repoInfo = await githubApi(`/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`);
-      branch = repoInfo.default_branch;
-    }
-    if (!branch) throw new Error("Não foi possível identificar a branch do repositório.");
-
-    const tree = await githubApi(`/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/git/trees/${encodeURIComponent(branch)}?recursive=1`);
-    if (!Array.isArray(tree.tree)) {
-      throw new Error("O GitHub não retornou a lista de arquivos do repositório.");
+    const data = await response.json();
+    if (!data || !Array.isArray(data.versoes)) {
+      throw new Error('O lista.json precisa conter uma lista chamada "versoes".');
     }
 
     const builds = { android: [], pc: [] };
-    for (const entry of tree.tree) {
-      if (entry.type !== "blob" || !entry.path) continue;
+    for (const item of data.versoes) {
+      if (!item || typeof item !== "object") continue;
 
-      const parts = entry.path.split("/");
-      if (parts.length < 2) continue;
+      const device = normalizeDevice(item.dispositivo);
+      const version = String(item.versao || "").trim();
+      const name = String(item.nome || "").trim();
+      const link = String(item.link || "").trim();
 
-      const folder = parts[0].toUpperCase();
-      const name = parts[parts.length - 1];
-      const version = extractVersion(name);
-      if (!version) continue;
-
-      if (folder === "ANDROID" && rules.android.test(name)) {
-        builds.android.push({
-          name,
-          version,
-          url: `https://raw.githubusercontent.com/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/${encodeURIComponent(branch)}/${entry.path.split("/").map(encodeURIComponent).join("/")}`
-        });
-      } else if (folder === "PC" && rules.pc.test(name)) {
-        builds.pc.push({
-          name,
-          version,
-          url: `https://raw.githubusercontent.com/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/${encodeURIComponent(branch)}/${entry.path.split("/").map(encodeURIComponent).join("/")}`
-        });
+      if (!device || !version || !parseVersion(version) || !name || !validDownloadLink(link)) {
+        console.warn("Entrada inválida ignorada em lista.json:", item);
+        continue;
       }
-    }
 
-    if (tree.truncated) {
-      console.warn("A árvore do repositório foi truncada pelo GitHub; alguns arquivos podem não aparecer.");
+      builds[device].push({ versao: version, nome: name, link });
     }
     return builds;
   }
@@ -132,17 +104,17 @@
     try {
       for (const id of targets) {
         const target = document.getElementById(id);
-        if (target) target.innerHTML = '<p class="loading">Procurando builds no GitHub...</p>';
+        if (target) target.innerHTML = '<p class="loading">Carregando versões disponíveis...</p>';
       }
       const builds = await loadBuilds();
       renderBuilds("android-list", builds.android);
       renderBuilds("pc-list", builds.pc);
     } catch (error) {
-      console.error("Falha ao carregar builds do TorajoRP:", error);
+      console.error("Falha ao carregar versões do TorajoRP:", error);
       const message = safeText(error && error.message ? error.message : "Erro desconhecido.");
       for (const id of targets) {
         const target = document.getElementById(id);
-        if (target) target.innerHTML = `<p class="error">Não foi possível carregar as builds.<br>${message}</p>`;
+        if (target) target.innerHTML = `<p class="error">Não foi possível carregar as versões.<br>${message}</p>`;
       }
     }
   }

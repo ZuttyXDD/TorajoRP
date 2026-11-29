@@ -1,55 +1,39 @@
-# TorajoRP — Site oficial
+# Patch do sistema de downloads do TorajoRP
 
-Site único do TorajoRP: a seção de downloads aparece primeiro; abaixo ficam os Termos de Serviço e a Política de Privacidade.
+## Arquivos incluídos
+- `app.js`: carrega as versões a partir de `lista.json`, separa Android e PC e ordena da mais nova para a mais antiga.
+- `lista.json`: lista inicial vazia para você preencher com os links reais do Google Drive.
+- `index_edits.txt`: dois textos para atualizar no `index.html` sem mexer no restante do layout.
 
-## Estrutura
+## Formato de lista.json
 
-- `index.html`, `style.css`, `app.js`, `config.js`: site.
-- `assets/logo.png`: logo.
-- `ANDROID/`: APKs Android.
-- `PC/`: arquivos ZIP para Windows.
-- `termos-de-servico.txt`: cópia para download dos Termos de Serviço.
-- `politica-de-privacidade.txt`: cópia para download da Política de Privacidade.
-
-## Downloads automáticos
-
-O site consulta a GitHub Contents API para listar as pastas `ANDROID` e `PC` do repositório configurado em `config.js`. O site não precisa estar hospedado no mesmo domínio do repositório.
-
-O site procura arquivos `.apk` dentro de `ANDROID/` e arquivos `.zip` dentro de `PC/`. O nome precisa conter uma versão com três partes numéricas, como `0.8.0` ou `V1.2.3`. Exemplos: `TorajoRP-V0.8.0 For android 11-16.apk` e `TorajoRP-V0.8.0.zip`. A busca considera também subpastas dentro de ANDROID e PC. Os downloads apontam para os arquivos do repositório no GitHub.
-
-O `config.js` deve apontar para o repositório público que realmente contém as builds (não necessariamente o repositório do site). O site consulta a árvore completa da branch e procura arquivos nas pastas `ANDROID/` e `PC/`, inclusive em subpastas. Se `branch` ficar vazio, a branch padrão é detectada automaticamente.
-
-## Testar localmente
-
-Não abra `index.html` diretamente com `file://`. Inicie um servidor local na pasta do site.
-
-Com Python instalado, abra o terminal nesta pasta e execute:
-
-```bash
-python -m http.server 8000
+```json
+{
+  "versoes": [
+    {
+      "dispositivo": "android",
+      "versao": "1.04",
+      "nome": "TorajoRP V1.04 Android.apk",
+      "link": "https://drive.google.com/file/d/ID_DO_ARQUIVO/view"
+    },
+    {
+      "dispositivo": "pc",
+      "versao": "0.9.3",
+      "nome": "TorajoRP V0.9.3 Windows.zip",
+      "link": "https://drive.google.com/file/d/OUTRO_ID/view"
+    }
+  ]
+}
 ```
 
-Depois acesse:
+`dispositivo` aceita `android` ou `pc`. `versao` deve ser numérica (por exemplo `0.9.3`, `1.04` ou `v1.2.0`). `nome` é o nome mostrado no site e `link` é o link HTTPS compartilhável do Drive.
 
-`http://localhost:8000`
+As versões aparecem separadas por dispositivo, da mais nova para a mais antiga. Quando não houver versão válida para um dispositivo, aparece exatamente:
+"nenhuma versão disponível, volte quando a gente lançar uma versão para este dispositivo!"
 
-A listagem de builds ainda consulta o repositório público no GitHub, então é necessário estar conectado à internet. Os documentos, imagens, CSS e navegação funcionam a partir dos arquivos locais.
+Para publicar uma atualização, envie o arquivo ao Drive, permita acesso a qualquer pessoa com o link e adicione a nova entrada em `lista.json`. Remover uma entrada da lista esconde a versão do site, mas não apaga o arquivo do Drive.
 
-Também pode usar a extensão Live Server do VS Code.
+Substitua o `app.js` atual pelo incluído neste patch e coloque `lista.json` na raiz do site, junto de `index.html`. No `index.html`, atualize os textos conforme `index_edits.txt`. Não é necessário alterar `config.js` para o novo sistema.
 
-## Publicar no GitHub Pages
 
-1. Envie o conteúdo desta pasta para a raiz do repositório público usado pelo GitHub Pages.
-2. No GitHub, abra **Settings → Pages**.
-3. Em **Build and deployment**, selecione **Deploy from a branch**, branch `main` e pasta `/ (root)`.
-4. Salve e aguarde a publicação.
-
-## Usar o domínio próprio
-
-Depois de registrar `torajorp.com.br`, configure o domínio personalizado em **Settings → Pages → Custom domain** no repositório do site. O GitHub Pages informará os registros DNS necessários. Configure exatamente esses registros no provedor DNS do domínio e aguarde a validação/HTTPS.
-
-Não foi incluído um arquivo `CNAME` nesta versão porque o domínio ainda precisa ser configurado no GitHub Pages. Depois de adicionar o domínio nas configurações do Pages, o GitHub cria/gerencia esse arquivo.
-
-## Importante
-
-Os documentos foram incorporados a partir dos arquivos fornecidos, sem revisão jurídica nem alteração do conteúdo. Antes da publicação, a responsável legal deve confirmar que a Política de Privacidade e os Termos continuam correspondendo ao funcionamento real do jogo, especialmente quando o sistema de contas e e-mails for implementado.
+Observação: o `index.html` atualizado não carrega mais `config.js`. O sistema de downloads consulta exclusivamente `lista.json`; não consulta a API do GitHub nem procura arquivos nas pastas ANDROID/PC.
