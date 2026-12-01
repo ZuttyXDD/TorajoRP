@@ -1,5 +1,5 @@
 POLÍTICA DE PRIVACIDADE DO TORA JORP
-Última atualização: 29 de novembro de 2026
+Última atualização: 1 de dezembro de 2026
 
 Esta Política de Privacidade descreve como a TatuMelo Studios trata informações relacionadas ao uso do TorajoRP, incluindo recursos de jogo, contas de usuário, sincronização de progresso, partidas multiplayer e anúncios. Ao utilizar o aplicativo, o jogador declara estar ciente das práticas descritas neste documento. Quando necessário, pais ou responsáveis devem orientar o uso por crianças e adolescentes.
 
@@ -7,19 +7,19 @@ Esta Política de Privacidade descreve como a TatuMelo Studios trata informaçõ
 
 Desenvolvedor: TatuMelo Studios
 Responsável: ANA CAROLINA FERNANDES
-Contato sobre privacidade: arthur.studios.games@gmail.com
+Contato sobre privacidade: tutu18417@gmail.com
 
 2. INFORMAÇÕES TRATADAS PELO MULTIPLAYER
 
 Quando o jogador utiliza os recursos online, o TorajoRP trata informações necessárias para criar e manter as partidas, incluindo:
 
-• Nome de usuário escolhido pelo jogador, limitado a 20 caracteres, para identificá-lo dentro da sala.
+• Nome de exibição da conta TorajoRP, utilizado automaticamente para identificar o jogador dentro da sala multiplayer. O jogador não precisa digitar esse nome novamente na tela de entrada da sala.
 • Código da sala, identificadores de jogador e tokens de sessão ou conexão, utilizados para localizar a sala e autenticar a conexão.
 • Identificação do personagem controlado pelo jogador, quando enviada como parte dos eventos da partida.
 • Informações de jogo transmitidas durante a partida, como posição, movimentos, estado de controle e eventos necessários para sincronizar os personagens.
 • Informações técnicas de conexão necessárias para estabelecer e manter a comunicação entre o aplicativo e o servidor.
 
-O nome de usuário e os dados de jogo necessários à partida são transmitidos ao servidor e podem ser compartilhados com os demais participantes da mesma sala, para que cada jogador veja os personagens e as ações dos outros.
+O nome de exibição da conta e os dados de jogo necessários à partida são transmitidos ao servidor e podem ser compartilhados com os demais participantes da mesma sala, para que cada jogador veja quem está participando, os personagens e as ações dos outros.
 
 3. COMO UTILIZAMOS AS INFORMAÇÕES DO MULTIPLAYER
 
@@ -35,7 +35,7 @@ As informações do multiplayer são utilizadas para:
 
 As informações necessárias à administração das salas são mantidas durante o período necessário ao funcionamento da sessão. O serviço utiliza infraestrutura da Cloudflare, incluindo Durable Objects para armazenar temporariamente os dados necessários à sala e manter a comunicação em tempo real.
 
-As informações temporárias da sala incluem código, identificadores, nomes de usuário e tokens dos participantes. Quando o anfitrião encerra a conexão, a sala é encerrada e os dados armazenados para aquela sala são removidos pelo funcionamento do serviço.
+As informações temporárias da sala incluem código, identificadores, nomes de exibição das contas e tokens dos participantes. Quando o anfitrião encerra a conexão, a sala é encerrada e os dados armazenados para aquela sala são removidos pelo funcionamento do serviço.
 
 As mensagens e eventos de jogo são transmitidos aos participantes conectados para sincronizar a partida. O código do Worker não mantém um histórico permanente das movimentações dos jogadores como recurso de jogo.
 
@@ -56,7 +56,20 @@ O endereço de e-mail precisa ser verificado para que o jogador possa entrar na 
 
 As sessões de login possuem validade de até 30 dias. O jogador pode encerrar a sessão pelo recurso de sair da conta. A redefinição de senha também encerra as sessões existentes, exigindo que o jogador entre novamente.
 
-6. RECUPERAÇÃO DE SENHA E SEGURANÇA DE LOGIN
+6. LOGIN COM GOOGLE
+
+Quando o recurso de login com Google estiver disponível, o jogador poderá utilizar a autenticação fornecida pelo Google para criar uma conta TorajoRP ou acessar uma conta vinculada. Nesse processo, o aplicativo utiliza o serviço de autenticação do Google (Google Sign-In / OpenID Connect).
+
+Com a autorização do jogador, o TorajoRP poderá receber:
+• identificador único da conta Google, para reconhecer a conta autenticada e associá-la à conta TorajoRP;
+• endereço de e-mail e informação de que o endereço foi verificado, para identificar e vincular a conta;
+• nome e foto de perfil, quando disponibilizados pelo Google, para preencher ou personalizar informações de exibição da conta.
+
+O TorajoRP não recebe nem armazena a senha da conta Google. A autenticação é realizada pelo Google, e o serviço do TorajoRP valida a informação de identidade recebida para criar ou iniciar a sessão da conta. O login solicita somente os escopos básicos de identidade necessários: openid, email e profile. O aplicativo não solicita acesso ao Gmail, Google Drive, contatos ou outros dados de serviços Google por meio desse login.
+
+Os dados recebidos são utilizados para autenticar o jogador, localizar ou criar a conta TorajoRP correspondente, manter a sessão, sincronizar o progresso associado à conta e prestar suporte. A autenticação com Google é opcional; quando disponível, o jogador também poderá utilizar os métodos de acesso oferecidos pelo próprio jogo.
+
+7. RECUPERAÇÃO DE SENHA E SEGURANÇA DE LOGIN
 
 O jogador pode solicitar a recuperação de senha informando o endereço de e-mail da conta. Quando aplicável, o serviço envia um código temporário de redefinição para esse endereço.
 
@@ -64,7 +77,7 @@ Os códigos de recuperação são armazenados em formato de hash, expiram em 10 
 
 Para ajudar a proteger o serviço contra tentativas repetidas de acesso, o Worker registra tentativas malsucedidas de login. Para essa finalidade, utiliza um identificador derivado por hash do endereço IP recebido pela infraestrutura da Cloudflare, acompanhado do horário da tentativa. Esses registros são utilizados para aplicar limites temporários de tentativas e são excluídos pelo sistema após a janela de controle de 15 minutos.
 
-7. SINCRONIZAÇÃO E ARMAZENAMENTO DO PROGRESSO
+8. SINCRONIZAÇÃO E ARMAZENAMENTO DO PROGRESSO
 
 Quando o jogador utiliza uma conta autenticada, o TorajoRP pode sincronizar o progresso do jogo com o servidor para permitir que ele seja recuperado em outros acessos.
 
@@ -77,7 +90,7 @@ Essas informações são associadas ao identificador interno da conta e armazena
 
 O progresso é utilizado para restaurar e sincronizar os dados correspondentes no jogo. Ele não é exibido publicamente aos demais jogadores por meio dos recursos de sala multiplayer.
 
-8. COMO UTILIZAMOS AS INFORMAÇÕES DAS CONTAS
+9. COMO UTILIZAMOS AS INFORMAÇÕES DAS CONTAS
 
 As informações das contas são utilizadas para:
 • criar e identificar contas de usuário;
@@ -88,7 +101,7 @@ As informações das contas são utilizadas para:
 • proteger o serviço contra tentativas abusivas de login;
 • prestar suporte e responder a solicitações relacionadas à conta e à privacidade.
 
-9. ANÚNCIOS E GOOGLE ADMOB
+10. ANÚNCIOS E GOOGLE ADMOB
 
 O TorajoRP exibe anúncios fornecidos pelo Google AdMob. Os formatos de anúncio utilizados podem incluir:
 
@@ -109,7 +122,7 @@ A disponibilidade de anúncios personalizados ou não personalizados e as opçõ
 O Google atua como fornecedor de serviços de publicidade e trata dados conforme seus próprios termos e políticas. Para saber mais, consulte a Política de Privacidade do Google:
 https://policies.google.com/privacy
 
-10. COMPARTILHAMENTO DE INFORMAÇÕES
+11. COMPARTILHAMENTO DE INFORMAÇÕES
 
 As informações podem ser compartilhadas nas seguintes situações:
 
@@ -121,7 +134,7 @@ As informações podem ser compartilhadas nas seguintes situações:
 
 A TatuMelo Studios não vende diretamente os nomes de usuário, endereços de e-mail, dados de conta ou dados de movimentação das partidas. O tratamento realizado pelos provedores de infraestrutura, envio de e-mails e publicidade ocorre conforme os serviços utilizados e suas respectivas políticas.
 
-11. SEGURANÇA DAS INFORMAÇÕES
+12. SEGURANÇA DAS INFORMAÇÕES
 
 Adotamos medidas técnicas destinadas a proteger as informações tratadas pelo aplicativo e pelo serviço online, incluindo comunicação por HTTPS e WebSocket seguro (WSS), tokens de sessão, armazenamento de hashes de senhas e códigos, controles de autenticação e limites para o tamanho de determinadas mensagens.
 
@@ -129,7 +142,7 @@ Nenhum método de transmissão ou armazenamento eletrônico é completamente seg
 
 Os jogadores não devem compartilhar senhas, códigos de verificação, códigos de recuperação ou tokens de sessão com terceiros. Também recomendamos que não utilizem informações pessoais no nome de exibição ou no nome utilizado nas partidas.
 
-12. CRIANÇAS E ADOLESCENTES
+13. CRIANÇAS E ADOLESCENTES
 
 O TorajoRP pode ser utilizado por crianças e adolescentes. Recomendamos que pais e responsáveis acompanhem o uso do aplicativo e orientem os jogadores a não inserir informações pessoais em nomes de usuário ou em qualquer conteúdo enviado durante as partidas.
 
@@ -139,15 +152,15 @@ Os anúncios são fornecidos pelo Google AdMob e devem ser configurados de acord
 
 Pais ou responsáveis que tenham dúvidas sobre as informações tratadas podem entrar em contato pelo endereço indicado nesta política.
 
-13. DIREITOS DOS TITULARES E SOLICITAÇÕES
+14. DIREITOS DOS TITULARES E SOLICITAÇÕES
 
 Nos termos da legislação aplicável, incluindo a Lei Geral de Proteção de Dados Pessoais (LGPD), os titulares de dados e seus representantes legais podem solicitar informações sobre o tratamento de dados pessoais e exercer os direitos previstos em lei, observadas as condições legais aplicáveis.
 
 Solicitações relacionadas a acesso, correção ou exclusão de dados pessoais, bem como dúvidas sobre contas e progresso sincronizado, podem ser encaminhadas ao contato de privacidade indicado nesta política. A equipe poderá solicitar informações razoáveis para confirmar a identidade do solicitante e localizar a conta correspondente.
 
-Contato: arthur.studios.games@gmail.com
+Contato: tutu18417@gmail.com
 
-14. SERVIÇOS DE TERCEIROS
+15. SERVIÇOS DE TERCEIROS
 
 O aplicativo e seus recursos online utilizam serviços de terceiros necessários ao funcionamento do multiplayer, das contas, do envio de e-mails e da exibição de anúncios, incluindo:
 
@@ -162,14 +175,14 @@ https://policies.google.com/privacy
 
 O uso desses serviços também está sujeito às políticas de privacidade dos respectivos fornecedores.
 
-15. ALTERAÇÕES DESTA POLÍTICA
+16. ALTERAÇÕES DESTA POLÍTICA
 
 Esta Política de Privacidade poderá ser atualizada para refletir mudanças no aplicativo, nas contas de usuário, na sincronização de progresso, nos recursos multiplayer, nos anúncios, nos serviços de terceiros ou nas exigências legais. A versão vigente será disponibilizada por meio do endereço público indicado na página do TorajoRP na Google Play.
 
-16. CONTATO
+17. CONTATO
 
 Para dúvidas, solicitações ou assuntos relacionados a esta Política de Privacidade, entre em contato com:
 
 TatuMelo Studios
 Responsável: ANA CAROLINA FERNANDES
-E-mail: arthur.studios.games@gmail.com
+E-mail: tutu18417@gmail.com

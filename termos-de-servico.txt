@@ -1,5 +1,5 @@
 TERMOS DE SERVIÇO DO TORA​​JORP
-Última atualização: 22 de novembro de 2026
+Última atualização: 1 de dezembro de 2026
 
 Estes Termos de Serviço estabelecem regras gerais para utilização do jogo TorajoRP, desenvolvido e disponibilizado pela TatuMelo Studios. Leia este documento com atenção. Se você não concordar com as regras, não utilize os recursos do jogo. Crianças e adolescentes devem utilizar o jogo com orientação de seus pais ou responsáveis.
 
@@ -15,7 +15,7 @@ Ao selecionar “Aceitar e continuar” ou utilizar o jogo após a apresentaçã
 
 Ao utilizar salas multiplayer, o jogador concorda em:
 • respeitar os demais participantes;
-• não utilizar nomes de usuário ofensivos, discriminatórios, ameaçadores ou que imitem outra pessoa com intenção de enganar;
+• manter um nome de exibição respeitoso, sem conteúdo ofensivo, discriminatório ou ameaçador, e que não imite outra pessoa com intenção de enganar;
 • não enviar, transmitir ou divulgar dados pessoais próprios ou de terceiros;
 • não utilizar o jogo para assediar, ameaçar, perseguir, intimidar ou prejudicar outros jogadores;
 • não explorar falhas, interferir deliberadamente nos servidores, tentar acessar salas ou sessões sem autorização, ou comprometer a segurança do serviço;
@@ -24,7 +24,7 @@ Ao utilizar salas multiplayer, o jogador concorda em:
 
 4. NOMES, CÓDIGOS DE SALA E SEGURANÇA
 
-O jogador é responsável pelo nome de usuário que escolhe e deve evitar incluir nome completo, telefone, endereço, escola, senhas ou outras informações pessoais. Códigos de sala e informações de conexão devem ser compartilhados apenas com pessoas em quem o jogador confia. Não compartilhe tokens, códigos privados ou outros dados técnicos.
+O nome exibido ao entrar em uma sala multiplayer é obtido automaticamente do nome de exibição cadastrado na conta TorajoRP. O jogador não precisa digitar o nome manualmente na tela de entrada da sala. O jogador é responsável pelo nome de exibição cadastrado em sua conta e deve evitar incluir nome completo, telefone, endereço, escola, senhas ou outras informações pessoais. Códigos de sala e informações de conexão devem ser compartilhados apenas com pessoas em quem o jogador confia. Não compartilhe tokens, códigos privados ou outros dados técnicos.
 
 5. DISPONIBILIDADE E ALTERAÇÕES
 
@@ -63,4 +63,4 @@ Estes Termos podem ser atualizados para refletir mudanças no jogo, nos serviço
 Para dúvidas sobre estes Termos, entre em contato com:
 TatuMelo Studios
 Responsável: ANA CAROLINA FERNANDES
-E-mail: arthur.studios.games@gmail.com
+E-mail: tutu18417@gmail.com
