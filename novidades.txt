@@ -1,0 +1,25 @@
+TorajoRP Recebeu uma atualização bem importante para sua estrutura de login! foi adicionado login e criação de conta com o Google OAuth
+para facilitar seu login e foi adicionado um crossover entre os dispositivos WINDOWS e ANDROID, além do site receber uma atualização que corrige
+um bug de download.
+
+Além disso, alguns bugs foram corrigidos, veja a seguir as adições e bugs corrigidos:
+
+ADIÇÕES
+Adicionado login com Google OAuth para facilitar o login
+
+BUGS CORRIGIDOS
+um bug que reiniciava a música a cada state que você entra ou volta
+
+Fique ligado em notícias! a partir desta atualização, mostrará uma janela de que seu jogo está desatualizado, com um botão
+para ir no site atualizar!
+
+Atualização do site
+Foi adicionado uma sessão de novidades para facilitar saber do que a atualização se trata ao invés de explorar o jogo.
+
+Crossover
+Um port para PC oficial finalmente foi lançado! agora você pode jogar com seus amigos que jogam no celular pelo pc, seus amigos
+que jogam pelo pc no celular, seus amigos que jogam no pc e você também!
+
+Obs: vídeos de divulgação não serão mais postados, você receberá uma notificação automática ao abrir o jogo.
+
+

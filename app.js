@@ -7,6 +7,13 @@
   const EMPTY_MESSAGE =
     "nenhuma versão disponível, volte quando a gente lançar uma versão para este dispositivo!";
 
+  const modal = document.getElementById("latest-download-modal");
+  const continueButton = document.getElementById("latest-modal-continue");
+  const newsButton = document.getElementById("latest-modal-news");
+  const closeButton = document.getElementById("latest-modal-close");
+  let pendingDownloadUrl = null;
+  let lastFocusedElement = null;
+
   function safeText(value) {
     return String(value).replace(/[&<>"']/g, char => ({
       "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
@@ -44,6 +51,51 @@
     }
   }
 
+  function openLatestModal(url) {
+    if (!modal) {
+      window.open(url, "_blank", "noopener,noreferrer");
+      return;
+    }
+    pendingDownloadUrl = url;
+    lastFocusedElement = document.activeElement;
+    modal.hidden = false;
+    if (closeButton) closeButton.focus();
+  }
+
+  function closeLatestModal() {
+    if (modal) modal.hidden = true;
+    pendingDownloadUrl = null;
+    if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
+      lastFocusedElement.focus();
+    }
+  }
+
+  if (continueButton) {
+    continueButton.addEventListener("click", () => {
+      if (!pendingDownloadUrl) return;
+      const url = pendingDownloadUrl;
+      closeLatestModal();
+      window.open(url, "_blank", "noopener,noreferrer");
+    });
+  }
+
+  if (newsButton) {
+    newsButton.addEventListener("click", () => {
+      closeLatestModal();
+      window.location.hash = "novidades";
+    });
+  }
+
+  if (closeButton) closeButton.addEventListener("click", closeLatestModal);
+  if (modal) {
+    modal.addEventListener("click", event => {
+      if (event.target === modal) closeLatestModal();
+    });
+  }
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && modal && !modal.hidden) closeLatestModal();
+  });
+
   function renderBuilds(targetId, builds) {
     const target = document.getElementById(targetId);
     if (!target) return;
@@ -53,16 +105,28 @@
       return;
     }
 
-    target.innerHTML = [...builds].sort(compareVersions).map(build => `
-      <div class="build-item">
-        <div class="build-info">
-          <p class="build-name">${safeText(build.nome)}</p>
-          <p class="build-version">Versão: ${safeText(build.versao)}</p>
+    const sorted = [...builds].sort(compareVersions);
+    const latest = sorted[0];
+
+    target.innerHTML = sorted.map(build => {
+      const isLatest = build === latest;
+      const action = isLatest
+        ? `<button class="download-link latest-download" type="button" data-download-url="${safeText(build.link)}">Baixar</button>`
+        : `<a class="download-link" href="${safeText(build.link)}" target="_blank" rel="noopener noreferrer">Baixar</a>`;
+      return `
+        <div class="build-item">
+          <div class="build-info">
+            <p class="build-name">${safeText(build.nome)}</p>
+            <p class="build-version">Versão: ${safeText(build.versao)}${isLatest ? ' · <span class="latest-label">MAIS RECENTE</span>' : ''}</p>
+          </div>
+          ${action}
         </div>
-        <a class="download-link" href="${safeText(build.link)}"
-           target="_blank" rel="noopener noreferrer">Baixar</a>
-      </div>
-    `).join("");
+      `;
+    }).join("");
+
+    target.querySelectorAll(".latest-download").forEach(button => {
+      button.addEventListener("click", () => openLatestModal(button.dataset.downloadUrl));
+    });
   }
 
   async function loadBuilds() {
@@ -99,6 +163,24 @@
     return builds;
   }
 
+  async function loadNews() {
+    const element = document.getElementById("news-content");
+    if (!element) return;
+    try {
+      const response = await fetch(`novidades.txt?v=${Date.now()}`, { cache: "no-store" });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const content = (await response.text()).replace(/^\uFEFF/, "");
+      if (!content.trim()) throw new Error("O arquivo está vazio.");
+      element.textContent = content;
+      element.classList.remove("document-loading", "document-error");
+    } catch (error) {
+      console.error("Não foi possível carregar novidades.txt:", error);
+      element.textContent = "Não foi possível carregar as novidades. Verifique se novidades.txt está na raiz do site.";
+      element.classList.remove("document-loading");
+      element.classList.add("document-error");
+    }
+  }
+
   async function start() {
     const targets = ["android-list", "pc-list"];
     try {
@@ -119,5 +201,6 @@
     }
   }
 
+  loadNews();
   start();
 })();

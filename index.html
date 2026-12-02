@@ -17,6 +17,7 @@
     </a>
     <nav class="top-nav" aria-label="Navegação principal">
       <a class="top-link" href="#download">Download</a>
+      <a class="top-link" href="#novidades">Novidades</a>
       <a class="top-link" href="#termos-servico">Termos de Serviço</a>
       <a class="top-link" href="#termos-privacidade">Política de Privacidade</a>
     </nav>
@@ -67,6 +68,19 @@
       <p class="footnote">As versões disponíveis são listadas no arquivo público lista.json. A disponibilidade de cada plataforma depende da existência de uma versão publicada.</p>
     </section>
 
+    <section class="policy-section news-section" id="novidades">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">ATUALIZAÇÕES DO JOGO</p>
+          <h2>Novidades</h2>
+          <p class="section-subtitle">Veja o que mudou na atualização mais recente do TorajoRP.</p>
+        </div>
+      </div>
+      <article class="policy-card">
+        <pre id="news-content" class="document-text document-loading">Carregando novidades...</pre>
+      </article>
+    </section>
+
     <section class="policy-section" id="termos-servico">
       <div class="section-heading">
         <div><p class="eyebrow">REGRAS DE UTILIZAÇÃO</p><h2>Termos de Serviço</h2>
@@ -87,6 +101,18 @@
     <section class="policy-section" id="contato"><div class="section-heading"><div><p class="eyebrow">FALE CONOSCO</p><h2>Contato oficial</h2><p class="section-subtitle">Dúvidas sobre o TorajoRP, contas ou privacidade.</p></div></div><article class="policy-card"><p><strong>TatuMelo Studios</strong></p><p>E-mail: <a href="mailto:tutu18417@gmail.com">tutu18417@gmail.com</a></p></article></section><p class="bottom-note">Os documentos são separados e devem ser lidos em conjunto.</p>
   </main>
 
+  <div class="download-modal-backdrop" id="latest-download-modal" hidden>
+    <section class="download-modal" role="dialog" aria-modal="true" aria-labelledby="latest-modal-title" aria-describedby="latest-modal-description">
+      <button class="modal-close" id="latest-modal-close" type="button" aria-label="Fechar">×</button>
+      <p class="eyebrow">TORAJORP ATUALIZADO</p>
+      <h2 id="latest-modal-title">Você está baixando a versão mais recente!</h2>
+      <p id="latest-modal-description">Quer ver algumas novidades?</p>
+      <div class="modal-actions">
+        <button class="cta secondary" id="latest-modal-news" type="button">Sim</button>
+        <button class="cta" id="latest-modal-continue" type="button">Continuar para download</button>
+      </div>
+    </section>
+  </div>
   <footer><span>TORAJORP</span><span>© <span id="year"></span> · Feito pela TatuMelo Studios <b>♥</b></span></footer>
   <script src="config.js"></script>
   <script src="app.js"></script>
