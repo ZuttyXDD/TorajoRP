@@ -1,0 +1,22 @@
+TorajoRP — Atualização da página de novidades
+
+Arquivos atualizados:
+- index.html: link no menu, seção #novidades e janela de confirmação.
+- app.js: leitura de novidades.txt, identificação da versão mais recente por plataforma e ações da janela.
+- style.css: estilos responsivos da janela e destaque da versão mais recente.
+
+Como instalar:
+1. Faça backup dos arquivos atuais.
+2. Substitua index.html, app.js e style.css pelos arquivos deste pacote.
+3. Mantenha novidades.txt na raiz do site. O site já lê esse arquivo automaticamente, sem precisar editar o JavaScript.
+4. Publique os arquivos no GitHub Pages.
+
+Comportamento:
+- O link do menu abre a seção com âncora #novidades.
+- O texto é carregado de novidades.txt usando textContent, sem interpretar HTML.
+- O botão Baixar da versão mais recente de cada plataforma abre a janela.
+- “Sim” leva para #novidades; “Continuar para download” abre o link original.
+- Versões antigas continuam baixando diretamente.
+- A comparação de versões usa os números separados por ponto (ex.: 1.10 é maior que 1.9).
+
+Observação: o pacote contém os arquivos do site necessários à atualização, sem a pasta .git e sem os APKs grandes. Não substitua a pasta inteira do repositório; substitua apenas os três arquivos indicados e mantenha os demais arquivos atuais.

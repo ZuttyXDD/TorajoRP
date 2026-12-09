@@ -1,0 +1,5 @@
+No index.html, mantenha a estrutura das duas listas (android-list e pc-list).
+O texto de apoio da seção de download deve ser:
+Confira todas as versões disponíveis para Android e PC.
+O texto de rodapé deve ser:
+As versões e os links de download são administrados pela lista.json. As versões mais novas aparecem primeiro.
