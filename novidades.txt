@@ -1,4 +1,4 @@
-TorajoRP Recebeu uma atualização bem importante para sua estrutura de login! foi adicionado login e criação de conta com o Google OAuth
+VeradePocket Recebeu uma atualização bem importante para sua estrutura de login! foi adicionado login e criação de conta com o Google OAuth
 para facilitar seu login e foi adicionado um crossover entre os dispositivos WINDOWS e ANDROID, além do site receber uma atualização que corrige
 um bug de download.
 

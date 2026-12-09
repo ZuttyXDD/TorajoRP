@@ -1,11 +1,11 @@
 TERMOS DE SERVIÇO DO TORA​​JORP
 Última atualização: 1 de dezembro de 2026
 
-Estes Termos de Serviço estabelecem regras gerais para utilização do jogo TorajoRP, desenvolvido e disponibilizado pela LumaByte Studios. Leia este documento com atenção. Se você não concordar com as regras, não utilize os recursos do jogo. Crianças e adolescentes devem utilizar o jogo com orientação de seus pais ou responsáveis.
+Estes Termos de Serviço estabelecem regras gerais para utilização do jogo VeradePocket, desenvolvido e disponibilizado pela LumaByte Studios. Leia este documento com atenção. Se você não concordar com as regras, não utilize os recursos do jogo. Crianças e adolescentes devem utilizar o jogo com orientação de seus pais ou responsáveis.
 
 1. SOBRE O JOGO
 
-TorajoRP é um jogo que pode oferecer funcionalidades offline e recursos online de multiplayer. Recursos, personagens, modos, eventos e funcionalidades podem mudar, ser adicionados ou removidos ao longo do desenvolvimento.
+VeradePocket é um jogo que pode oferecer funcionalidades offline e recursos online de multiplayer. Recursos, personagens, modos, eventos e funcionalidades podem mudar, ser adicionados ou removidos ao longo do desenvolvimento.
 
 2. ACEITAÇÃO E USUÁRIOS MENORES DE IDADE
 
@@ -24,7 +24,7 @@ Ao utilizar salas multiplayer, o jogador concorda em:
 
 4. NOMES, CÓDIGOS DE SALA E SEGURANÇA
 
-O nome exibido ao entrar em uma sala multiplayer é obtido automaticamente do nome de exibição cadastrado na conta TorajoRP. O jogador não precisa digitar o nome manualmente na tela de entrada da sala. O jogador é responsável pelo nome de exibição cadastrado em sua conta e deve evitar incluir nome completo, telefone, endereço, escola, senhas ou outras informações pessoais. Códigos de sala e informações de conexão devem ser compartilhados apenas com pessoas em quem o jogador confia. Não compartilhe tokens, códigos privados ou outros dados técnicos.
+O nome exibido ao entrar em uma sala multiplayer é obtido automaticamente do nome de exibição cadastrado na conta VeradePocket. O jogador não precisa digitar o nome manualmente na tela de entrada da sala. O jogador é responsável pelo nome de exibição cadastrado em sua conta e deve evitar incluir nome completo, telefone, endereço, escola, senhas ou outras informações pessoais. Códigos de sala e informações de conexão devem ser compartilhados apenas com pessoas em quem o jogador confia. Não compartilhe tokens, códigos privados ou outros dados técnicos.
 
 5. DISPONIBILIDADE E ALTERAÇÕES
 
@@ -36,11 +36,11 @@ O jogo pode exibir anúncios fornecidos por plataformas de terceiros, incluindo 
 
 7. PROPRIEDADE INTELECTUAL
 
-O nome TorajoRP, a marca LumaByte Studios e os elementos originais do jogo pertencem aos respectivos titulares ou são utilizados com autorização, quando aplicável. Estes Termos não transferem ao jogador direitos de propriedade sobre o jogo, seus códigos, artes, músicas, marcas ou demais conteúdos. Não copie, redistribua, venda ou explore comercialmente partes do jogo sem autorização dos titulares, salvo quando permitido pela legislação.
+O nome VeradePocket, a marca LumaByte Studios e os elementos originais do jogo pertencem aos respectivos titulares ou são utilizados com autorização, quando aplicável. Estes Termos não transferem ao jogador direitos de propriedade sobre o jogo, seus códigos, artes, músicas, marcas ou demais conteúdos. Não copie, redistribua, venda ou explore comercialmente partes do jogo sem autorização dos titulares, salvo quando permitido pela legislação.
 
 8. SERVIÇOS DE TERCEIROS
 
-O jogo pode depender de serviços externos para hospedagem, conexão multiplayer, publicidade ou outras funções. Esses serviços são operados por seus próprios fornecedores e podem estar sujeitos a termos e políticas próprios. A Política de Privacidade do TorajoRP explica, em documento separado, informações sobre tratamento de dados e serviços utilizados.
+O jogo pode depender de serviços externos para hospedagem, conexão multiplayer, publicidade ou outras funções. Esses serviços são operados por seus próprios fornecedores e podem estar sujeitos a termos e políticas próprios. A Política de Privacidade do VeradePocket explica, em documento separado, informações sobre tratamento de dados e serviços utilizados.
 
 9. MEDIDAS EM CASO DE VIOLAÇÃO
 

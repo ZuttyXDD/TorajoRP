@@ -1,7 +1,7 @@
-# TorajoRP — site em páginas separadas
+# VeradePocket — site em páginas separadas
 
 ## Páginas
-- `index.html`: página inicial e apresentação do TorajoRP.
+- `index.html`: página inicial e apresentação do VeradePocket.
 - `downloads.html`: downloads separados para Android e Windows.
 - `termos-de-servico.html`: página própria dos Termos de Serviço.
 - `politica-de-privacidade.html`: página própria da Política de Privacidade.

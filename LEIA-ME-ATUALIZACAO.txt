@@ -1,4 +1,4 @@
-TorajoRP — Atualização da página de novidades
+VeradePocket — Atualização da página de novidades
 
 Arquivos atualizados:
 - index.html: link no menu, seção #novidades e janela de confirmação.

@@ -192,7 +192,7 @@
       renderBuilds("android-list", builds.android);
       renderBuilds("pc-list", builds.pc);
     } catch (error) {
-      console.error("Falha ao carregar versões do TorajoRP:", error);
+      console.error("Falha ao carregar versões do VeradePocket:", error);
       const message = safeText(error && error.message ? error.message : "Erro desconhecido.");
       for (const id of targets) {
         const target = document.getElementById(id);

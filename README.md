@@ -1,4 +1,4 @@
-# Patch do sistema de downloads do TorajoRP
+# Patch do sistema de downloads do VeradePocket
 
 ## Arquivos incluídos
 - `app.js`: carrega as versões a partir de `lista.json`, separa Android e PC e ordena da mais nova para a mais antiga.
@@ -13,13 +13,13 @@
     {
       "dispositivo": "android",
       "versao": "1.04",
-      "nome": "TorajoRP V1.04 Android.apk",
+      "nome": "VeradePocket V1.04 Android.apk",
       "link": "https://drive.google.com/file/d/ID_DO_ARQUIVO/view"
     },
     {
       "dispositivo": "pc",
       "versao": "0.9.3",
-      "nome": "TorajoRP V0.9.3 Windows.zip",
+      "nome": "VeradePocket V0.9.3 Windows.zip",
       "link": "https://drive.google.com/file/d/OUTRO_ID/view"
     }
   ]

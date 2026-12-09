@@ -1,7 +1,7 @@
-POLÍTICA DE PRIVACIDADE DO TORA JORP
+POLÍTICA DE PRIVACIDADE DO VERADEPOCKET
 Última atualização: 1 de dezembro de 2026
 
-Esta Política de Privacidade descreve como a LumaByte Studios trata informações relacionadas ao uso do TorajoRP, incluindo recursos de jogo, contas de usuário, sincronização de progresso, partidas multiplayer e anúncios. Ao utilizar o aplicativo, o jogador declara estar ciente das práticas descritas neste documento. Quando necessário, pais ou responsáveis devem orientar o uso por crianças e adolescentes.
+Esta Política de Privacidade descreve como a LumaByte Studios trata informações relacionadas ao uso do VeradePocket, incluindo recursos de jogo, contas de usuário, sincronização de progresso, partidas multiplayer e anúncios. Ao utilizar o aplicativo, o jogador declara estar ciente das práticas descritas neste documento. Quando necessário, pais ou responsáveis devem orientar o uso por crianças e adolescentes.
 
 1. RESPONSÁVEL PELO APLICATIVO
 
@@ -11,9 +11,9 @@ Contato sobre privacidade: tutu18417@gmail.com
 
 2. INFORMAÇÕES TRATADAS PELO MULTIPLAYER
 
-Quando o jogador utiliza os recursos online, o TorajoRP trata informações necessárias para criar e manter as partidas, incluindo:
+Quando o jogador utiliza os recursos online, o VeradePocket trata informações necessárias para criar e manter as partidas, incluindo:
 
-• Nome de exibição da conta TorajoRP, utilizado automaticamente para identificar o jogador dentro da sala multiplayer. O jogador não precisa digitar esse nome novamente na tela de entrada da sala.
+• Nome de exibição da conta VeradePocket, utilizado automaticamente para identificar o jogador dentro da sala multiplayer. O jogador não precisa digitar esse nome novamente na tela de entrada da sala.
 • Código da sala, identificadores de jogador e tokens de sessão ou conexão, utilizados para localizar a sala e autenticar a conexão.
 • Identificação do personagem controlado pelo jogador, quando enviada como parte dos eventos da partida.
 • Informações de jogo transmitidas durante a partida, como posição, movimentos, estado de controle e eventos necessários para sincronizar os personagens.
@@ -43,7 +43,7 @@ A infraestrutura de hospedagem pode manter registros técnicos de conexão, diag
 
 5. CONTAS DE USUÁRIO, CADASTRO E AUTENTICAÇÃO
 
-O TorajoRP oferece recursos de conta para permitir que o jogador acesse sua conta e mantenha determinados dados associados a ela. Ao criar uma conta, o serviço trata as seguintes informações:
+O VeradePocket oferece recursos de conta para permitir que o jogador acesse sua conta e mantenha determinados dados associados a ela. Ao criar uma conta, o serviço trata as seguintes informações:
 
 • Endereço de e-mail informado no cadastro, utilizado como identificador da conta e para enviar mensagens de verificação e recuperação de senha.
 • Nome de exibição escolhido pelo jogador, limitado a 20 caracteres.
@@ -58,16 +58,16 @@ As sessões de login possuem validade de até 30 dias. O jogador pode encerrar a
 
 6. LOGIN COM GOOGLE
 
-Quando o recurso de login com Google estiver disponível, o jogador poderá utilizar a autenticação fornecida pelo Google para criar uma conta TorajoRP ou acessar uma conta vinculada. Nesse processo, o aplicativo utiliza o serviço de autenticação do Google (Google Sign-In / OpenID Connect).
+Quando o recurso de login com Google estiver disponível, o jogador poderá utilizar a autenticação fornecida pelo Google para criar uma conta VeradePocket ou acessar uma conta vinculada. Nesse processo, o aplicativo utiliza o serviço de autenticação do Google (Google Sign-In / OpenID Connect).
 
-Com a autorização do jogador, o TorajoRP poderá receber:
-• identificador único da conta Google, para reconhecer a conta autenticada e associá-la à conta TorajoRP;
+Com a autorização do jogador, o VeradePocket poderá receber:
+• identificador único da conta Google, para reconhecer a conta autenticada e associá-la à conta VeradePocket;
 • endereço de e-mail e informação de que o endereço foi verificado, para identificar e vincular a conta;
 • nome e foto de perfil, quando disponibilizados pelo Google, para preencher ou personalizar informações de exibição da conta.
 
-O TorajoRP não recebe nem armazena a senha da conta Google. A autenticação é realizada pelo Google, e o serviço do TorajoRP valida a informação de identidade recebida para criar ou iniciar a sessão da conta. O login solicita somente os escopos básicos de identidade necessários: openid, email e profile. O aplicativo não solicita acesso ao Gmail, Google Drive, contatos ou outros dados de serviços Google por meio desse login.
+O VeradePocket não recebe nem armazena a senha da conta Google. A autenticação é realizada pelo Google, e o serviço do VeradePocket valida a informação de identidade recebida para criar ou iniciar a sessão da conta. O login solicita somente os escopos básicos de identidade necessários: openid, email e profile. O aplicativo não solicita acesso ao Gmail, Google Drive, contatos ou outros dados de serviços Google por meio desse login.
 
-Os dados recebidos são utilizados para autenticar o jogador, localizar ou criar a conta TorajoRP correspondente, manter a sessão, sincronizar o progresso associado à conta e prestar suporte. A autenticação com Google é opcional; quando disponível, o jogador também poderá utilizar os métodos de acesso oferecidos pelo próprio jogo.
+Os dados recebidos são utilizados para autenticar o jogador, localizar ou criar a conta VeradePocket correspondente, manter a sessão, sincronizar o progresso associado à conta e prestar suporte. A autenticação com Google é opcional; quando disponível, o jogador também poderá utilizar os métodos de acesso oferecidos pelo próprio jogo.
 
 7. RECUPERAÇÃO DE SENHA E SEGURANÇA DE LOGIN
 
@@ -79,7 +79,7 @@ Para ajudar a proteger o serviço contra tentativas repetidas de acesso, o Worke
 
 8. SINCRONIZAÇÃO E ARMAZENAMENTO DO PROGRESSO
 
-Quando o jogador utiliza uma conta autenticada, o TorajoRP pode sincronizar o progresso do jogo com o servidor para permitir que ele seja recuperado em outros acessos.
+Quando o jogador utiliza uma conta autenticada, o VeradePocket pode sincronizar o progresso do jogo com o servidor para permitir que ele seja recuperado em outros acessos.
 
 Os dados de progresso tratados pelo serviço incluem:
 • personagens desbloqueados;
@@ -103,7 +103,7 @@ As informações das contas são utilizadas para:
 
 10. ANÚNCIOS E GOOGLE ADMOB
 
-O TorajoRP exibe anúncios fornecidos pelo Google AdMob. Os formatos de anúncio utilizados podem incluir:
+O VeradePocket exibe anúncios fornecidos pelo Google AdMob. Os formatos de anúncio utilizados podem incluir:
 
 • Anúncios em banner, exibidos em áreas da interface do jogo.
 • Anúncios recompensados, que o jogador pode optar por assistir para receber uma recompensa dentro do jogo, como liberar temporariamente personagens secundários.
@@ -144,7 +144,7 @@ Os jogadores não devem compartilhar senhas, códigos de verificação, códigos
 
 13. CRIANÇAS E ADOLESCENTES
 
-O TorajoRP pode ser utilizado por crianças e adolescentes. Recomendamos que pais e responsáveis acompanhem o uso do aplicativo e orientem os jogadores a não inserir informações pessoais em nomes de usuário ou em qualquer conteúdo enviado durante as partidas.
+O VeradePocket pode ser utilizado por crianças e adolescentes. Recomendamos que pais e responsáveis acompanhem o uso do aplicativo e orientem os jogadores a não inserir informações pessoais em nomes de usuário ou em qualquer conteúdo enviado durante as partidas.
 
 Ao criar uma conta, o jogador deve utilizar um endereço de e-mail ao qual tenha acesso e manter suas credenciais em segurança. Pais ou responsáveis devem orientar crianças e adolescentes sobre o uso de contas, e-mails, anúncios e recursos multiplayer.
 
@@ -177,7 +177,7 @@ O uso desses serviços também está sujeito às políticas de privacidade dos r
 
 16. ALTERAÇÕES DESTA POLÍTICA
 
-Esta Política de Privacidade poderá ser atualizada para refletir mudanças no aplicativo, nas contas de usuário, na sincronização de progresso, nos recursos multiplayer, nos anúncios, nos serviços de terceiros ou nas exigências legais. A versão vigente será disponibilizada por meio do endereço público indicado na página do TorajoRP na Google Play.
+Esta Política de Privacidade poderá ser atualizada para refletir mudanças no aplicativo, nas contas de usuário, na sincronização de progresso, nos recursos multiplayer, nos anúncios, nos serviços de terceiros ou nas exigências legais. A versão vigente será disponibilizada por meio do endereço público indicado na página do VeradePocket na Google Play.
 
 17. CONTATO
 
