@@ -1,0 +1,77 @@
+{
+  "id": "biblioteca",
+  "name": "Biblioteca de Verade",
+  "description": "Cuidada pela Susie, e cheia de passagens secretas",
+  "order": 4,
+  "image": "scene.png",
+  "floor": "floor.png",
+  "thumbnail": "thumb.png",
+  "width": 2560,
+  "height": 720,
+  "size": "medio",
+  "bounds": {
+    "left": 50,
+    "right": 2510,
+    "top": 0,
+    "bottom": 720
+  },
+  "spawn": {
+    "x": 1000,
+    "y": 80
+  },
+  "camera": {
+    "startX": 360,
+    "lerp": 7,
+    "speed": 950,
+    "edgePan": 120
+  },
+  "ambient": {
+    "backgroundColor": "#2A1A10"
+  },
+  "lore": "confirmado: biblioteca pública, passagem pela estante, subsolo xadrez/turquesa/dourado, portas com cartão e pinturas; original: móveis e decoração",
+  "interactives": [
+    {
+      "type": "travel",
+      "x": 1250,
+      "y": 300,
+      "target": "praca",
+      "label": "Praça de Verade"
+    }
+  ],
+  "effects": [
+    {
+      "type": "dust",
+      "x": 100,
+      "y": 100,
+      "width": 200,
+      "height": 360,
+      "color": "#FFE6B8",
+      "count": 5,
+      "period": 5,
+      "alphaMin": 0.15,
+      "alphaMax": 0.45
+    },
+    {
+      "type": "glow",
+      "x": 960,
+      "y": 130,
+      "width": 360,
+      "height": 200,
+      "color": "#FFE6B8",
+      "period": 3.5,
+      "alphaMin": 0.15,
+      "alphaMax": 0.35
+    },
+    {
+      "type": "glow",
+      "x": 2150,
+      "y": 300,
+      "width": 700,
+      "height": 260,
+      "color": "#F2D27A",
+      "period": 2.8,
+      "alphaMin": 0.05,
+      "alphaMax": 0.18
+    }
+  ]
+}

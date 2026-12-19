@@ -1,0 +1,35 @@
+{
+  "id": "estudio_classico",
+  "name": "Estúdio Clássico",
+  "description": "O cenário original do VeradePocket",
+  "order": 9,
+  "image": "Assets/MainGameBG/GameLobby.png",
+  "floor": "Assets/MainGameBG/floor.png",
+  "thumbnail": "thumb.png",
+  "width": 1280,
+  "height": 720,
+  "size": "pequeno",
+  "legacy": true,
+  "bounds": {
+    "left": 0,
+    "right": 1280,
+    "top": 0,
+    "bottom": 720
+  },
+  "spawn": {
+    "x": 640,
+    "y": 80
+  },
+  "camera": {
+    "startX": 0,
+    "lerp": 7,
+    "speed": 800,
+    "edgePan": 0
+  },
+  "ambient": {
+    "backgroundColor": "#2A1240"
+  },
+  "lore": "cenário antigo (arte: Funkin Em Verade)",
+  "interactives": [],
+  "effects": []
+}

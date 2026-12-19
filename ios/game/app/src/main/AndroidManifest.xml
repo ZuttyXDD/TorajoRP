@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    android:versionCode="71"
+    android:versionName="0.8.0"
+    android:installLocation="auto">
+
+    <uses-feature
+        android:glEsVersion="0x00020000"
+        android:required="true" />
+
+    <uses-feature
+        android:name="android.hardware.touchscreen"
+        android:required="false" />
+
+    <!-- TorajoRP: tela paisagem opcional para o Google Play -->
+    <uses-feature
+        android:name="android.hardware.screen.landscape"
+        android:required="false" />
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="com.google.android.gms.permission.AD_ID" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+
+    <application
+        android:allowBackup="true"
+        android:label="VeradePocket: Mobile"
+        android:appCategory="game"
+        android:theme="@android:style/Theme.NoTitleBar.Fullscreen"
+        android:hardwareAccelerated="true"
+        android:allowNativeHeapPointerTagging="false"
+        android:icon="@drawable/icon">
+
+        <meta-data
+            android:name="SDL_ENV.SDL_IOS_ORIENTATIONS"
+            android:value="LandscapeLeft LandscapeRight" />
+
+        <activity
+            android:name="MainActivity"
+            android:screenOrientation="sensorLandscape"
+            android:configChanges="layoutDirection|locale|orientation|uiMode|screenLayout|screenSize|smallestScreenSize|keyboard|keyboardHidden|navigation"
+            android:exported="true"
+            android:label="VeradePocket: Mobile"
+            android:launchMode="singleTask">
+
+            <!-- Google OAuth: deep link de retorno -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data
+                    android:scheme="torajorp"
+                    android:host="oauth"
+                    android:path="/google" />
+            </intent-filter>
+
+            <!-- Inicialização do jogo -->
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="tv.ouya.intent.category.GAME" />
+            </intent-filter>
+
+        </activity>
+    </application>
+</manifest>

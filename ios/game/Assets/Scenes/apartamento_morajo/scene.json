@@ -1,0 +1,65 @@
+{
+  "id": "apartamento_morajo",
+  "name": "Apartamento do Morajo",
+  "description": "Apartamento 7, no Prédio de Verade",
+  "order": 5,
+  "image": "scene.png",
+  "floor": "floor.png",
+  "thumbnail": "thumb.png",
+  "width": 1600,
+  "height": 720,
+  "size": "pequeno",
+  "bounds": {
+    "left": 50,
+    "right": 1550,
+    "top": 0,
+    "bottom": 720
+  },
+  "spawn": {
+    "x": 800,
+    "y": 80
+  },
+  "camera": {
+    "startX": 160,
+    "lerp": 7,
+    "speed": 850,
+    "edgePan": 110
+  },
+  "ambient": {
+    "backgroundColor": "#14234A"
+  },
+  "lore": "confirmado: quarto azul, mesa, photocards, placa de 1 milhão do Canal do Morajo, 7º andar; original: móveis",
+  "interactives": [
+    {
+      "type": "travel",
+      "x": 1485,
+      "y": 330,
+      "target": "praca",
+      "label": "Praça de Verade"
+    }
+  ],
+  "effects": [
+    {
+      "type": "glow",
+      "x": 840,
+      "y": 255,
+      "width": 300,
+      "height": 200,
+      "color": "#FF4B4B",
+      "period": 2.4,
+      "alphaMin": 0.08,
+      "alphaMax": 0.25
+    },
+    {
+      "type": "glow",
+      "x": 590,
+      "y": 395,
+      "width": 180,
+      "height": 160,
+      "color": "#FFE2A8",
+      "period": 3,
+      "alphaMin": 0.15,
+      "alphaMax": 0.35
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="Zulmi.png">
+	<!-- Created using the Spritesheet and XML generator -->
+	<!-- https://uncertainprod.github.io/FNF-Spritesheet-XML-generator-Web -->
+	<SubTexture name="idle0000" x="0" y="0" width="256" height="544" frameX="-78" frameY="-4" frameWidth="400" frameHeight="600"/>
+	<SubTexture name="idle0001" x="256" y="0" width="256" height="539" frameX="-78" frameY="-9" frameWidth="400" frameHeight="600"/>
+</TextureAtlas>

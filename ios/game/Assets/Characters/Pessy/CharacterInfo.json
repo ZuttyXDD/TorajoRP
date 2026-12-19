@@ -1,0 +1,21 @@
+
+{
+    "name": "Pessy",
+    "description": "Jay, ama teorias sem sentido!!",
+
+    "animation": {
+        "idle": "idle",
+        "idleFPS": 2,
+        "idleLoop": true
+    },
+
+    "physics": {
+        "gravity": 900,
+        "drag": true
+    },
+
+    "display": {
+        "scale": 0.8,
+        "flipX": false
+    }
+}

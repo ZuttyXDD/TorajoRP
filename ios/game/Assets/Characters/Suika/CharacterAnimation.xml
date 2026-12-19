@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="CharacterAnimation.png">
+	<!-- Created using the Spritesheet and XML generator -->
+	<!-- https://uncertainprod.github.io/FNF-Spritesheet-XML-generator-Web -->
+	<SubTexture name="idle0000" x="0" y="0" width="300" height="547" frameX="-20" frameY="-1" frameWidth="400" frameHeight="600"/>
+	<SubTexture name="idle0001" x="300" y="0" width="300" height="542" frameX="-20" frameY="-6" frameWidth="400" frameHeight="600"/>
+</TextureAtlas>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="Morajo.png">
+	<!-- Created using the Spritesheet and XML generator -->
+	<!-- https://uncertainprod.github.io/FNF-Spritesheet-XML-generator-Web -->
+	<SubTexture name="idle0000" x="0" y="0" width="253" height="548" frameX="-82" frameY="0" frameWidth="400" frameHeight="600"/>
+	<SubTexture name="idle0001" x="253" y="0" width="253" height="543" frameX="-82" frameY="-5" frameWidth="400" frameHeight="600"/>
+</TextureAtlas>

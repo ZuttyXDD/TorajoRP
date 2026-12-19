@@ -1,0 +1,103 @@
+{
+  "menu": {
+    "background": {
+      "fitScreen": true
+    },
+    "buttonFPS": 10,
+    "buttonGap": 36,
+    "buttons": {
+      "play": {
+        "scaleX": 0.3,
+        "scaleY": 0.3,
+        "xOffset": 0,
+        "yOffset": -60,
+        "width": 0,
+        "height": 0
+      },
+      "credits": {
+        "scaleX": 0.5,
+        "scaleY": 0.5,
+        "xOffset": 0,
+        "yOffset": 60,
+        "width": 0,
+        "height": 0
+      },
+      "multiplayer": {
+        "scaleX": 0.5,
+        "scaleY": 0.5,
+        "xOffset": 0,
+        "yOffset": 160,
+        "width": 0,
+        "height": 0
+      }
+    },
+    "activation": {
+      "blinkDuration": 0.8,
+      "blinkFPS": 10,
+      "blinkAlpha": 0.15
+    }
+  },
+  "credits": {
+    "text": "Feito por LumaByte Studios",
+    "texts": [
+      "Feito por LumaByte Studios!",
+      "ㅤ",
+      "Programação",
+      "ZedoXD: Todos os códigos do jogo",
+      "ㅤ",
+      "Arte",
+      "ZedoXD: Personagens, Ícones, interface, logo, botões animados, Etc.",
+      "Mundo torajo (Saberaa): Imagem de fundo do menu",
+      "Funkin Em Verade: Fundo do Estúdio Clássico",
+      "ㅤ",
+      "Sons e música",
+      "FNF: música do jogo",
+      "Desconhecido: música do menu, não conseguimos achar o artista original! ):",
+      "Desconhecido: pacote de sons da interface, não conseguimos achar o artista original! ):",
+      "ㅤ",
+      "Mega Update",
+      "Novos cenários (Estúdio, Praça, Usina, Biblioteca e Apartamento do Morajo) e animações: feitos para esta atualização",
+      "Universo, personagens e lugares: Mundo Torajo (Bruno Gemin e Equipe Maçã Verde)",
+      "ㅤ",
+      "Feito com carinho",
+      "Obrigado por jogar!"
+    ],
+    "fontSize": 30,
+    "xOffset": 0,
+    "yOffset": 0,
+    "color": "#FFFFFF",
+    "outlineColor": "#000000",
+    "outlineSize": 2
+  },
+  "input": {
+    "previous": [
+      "W",
+      "UP"
+    ],
+    "next": [
+      "S",
+      "DOWN"
+    ],
+    "activate": [
+      "ENTER",
+      "SPACE"
+    ],
+    "back": [
+      "ESCAPE"
+    ]
+  },
+  "sounds": {
+    "select": "UI/select.ogg",
+    "activate": "UI/confirm.ogg",
+    "back": "UI/back.ogg"
+  },
+  "directories": {
+    "menuAssets": "Assets/MenuAssets",
+    "sounds": "Assets/Sounds",
+    "music": "Assets/Sounds/Music.ogg",
+    "backgroundMain": "Assets/BackgroundMain",
+    "characters": "Assets/Characters",
+    "config": "Assets/Config.json",
+    "menuMusic": "Assets/Sounds/menu.ogg"
+  }
+}

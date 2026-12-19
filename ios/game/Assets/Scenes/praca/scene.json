@@ -1,0 +1,98 @@
+{
+  "id": "praca",
+  "name": "Praça de Verade",
+  "description": "O coração da cidade, no fundo da grande cratera",
+  "order": 2,
+  "image": "scene.png",
+  "floor": "floor.png",
+  "thumbnail": "thumb.png",
+  "width": 3840,
+  "height": 720,
+  "size": "grande",
+  "bounds": {
+    "left": 50,
+    "right": 3790,
+    "top": 0,
+    "bottom": 720
+  },
+  "spawn": {
+    "x": 2000,
+    "y": 80
+  },
+  "camera": {
+    "startX": 1360,
+    "lerp": 6,
+    "speed": 1100,
+    "edgePan": 130
+  },
+  "ambient": {
+    "backgroundColor": "#3B2A55"
+  },
+  "lore": "confirmado: praça com espelho d'água, calçada curva, postes, lojas e paredões; original: coreto, bancos, carrinho de pipoca",
+  "interactives": [
+    {
+      "type": "travel",
+      "x": 905,
+      "y": 245,
+      "target": "estudio",
+      "label": "Estúdio do Torajo"
+    },
+    {
+      "type": "travel",
+      "x": 220,
+      "y": 170,
+      "target": "apartamento_morajo",
+      "label": "Apto. do Morajo"
+    },
+    {
+      "type": "travel",
+      "x": 3640,
+      "y": 130,
+      "target": "biblioteca",
+      "label": "Biblioteca"
+    },
+    {
+      "type": "travel",
+      "x": 3625,
+      "y": 400,
+      "target": "usina",
+      "label": "Usina de Energia"
+    }
+  ],
+  "effects": [
+    {
+      "type": "fireflies",
+      "x": 0,
+      "y": 300,
+      "width": 3840,
+      "height": 180,
+      "color": "#FFF6B0",
+      "count": 14,
+      "period": 4.5,
+      "alphaMin": 0.25,
+      "alphaMax": 0.85
+    },
+    {
+      "type": "glow",
+      "x": 2000,
+      "y": 330,
+      "width": 520,
+      "height": 360,
+      "color": "#BFF3FF",
+      "period": 3,
+      "alphaMin": 0.1,
+      "alphaMax": 0.3
+    },
+    {
+      "type": "glow",
+      "x": 3190,
+      "y": 182,
+      "width": 520,
+      "height": 120,
+      "color": "#FFE7A3",
+      "period": 2.2,
+      "alphaMin": 0.15,
+      "alphaMax": 0.45
+    }
+  ]
+}

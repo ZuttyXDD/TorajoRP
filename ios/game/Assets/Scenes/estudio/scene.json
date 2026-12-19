@@ -1,0 +1,88 @@
+{
+  "id": "estudio",
+  "name": "Estúdio do Torajo",
+  "description": "Casa do Torajo: onde os vídeos do canal são gravados",
+  "order": 1,
+  "image": "scene.png",
+  "floor": "floor.png",
+  "thumbnail": "thumb.png",
+  "width": 3040,
+  "height": 720,
+  "size": "medio",
+  "bounds": {
+    "left": 60,
+    "right": 2980,
+    "top": 0,
+    "bottom": 720
+  },
+  "spawn": {
+    "x": 1300,
+    "y": 80
+  },
+  "camera": {
+    "startX": 640,
+    "lerp": 7,
+    "speed": 950,
+    "edgePan": 120
+  },
+  "ambient": {
+    "backgroundColor": "#3A1660"
+  },
+  "lore": "confirmado: quarto roxo, mesa, caneca de maçã, placas, fotos e pisca-piscas; original: disposição, palco e equipamentos",
+  "interactives": [
+    {
+      "type": "travel",
+      "x": 2925,
+      "y": 240,
+      "target": "praca",
+      "label": "Praça de Verade"
+    }
+  ],
+  "effects": [
+    {
+      "type": "dust",
+      "x": 170,
+      "y": 130,
+      "width": 300,
+      "height": 330,
+      "color": "#FFE9C4",
+      "count": 6,
+      "period": 5,
+      "alphaMin": 0.15,
+      "alphaMax": 0.5
+    },
+    {
+      "type": "glow",
+      "x": 985,
+      "y": 210,
+      "width": 300,
+      "height": 300,
+      "color": "#FFF4E0",
+      "period": 3.2,
+      "alphaMin": 0.12,
+      "alphaMax": 0.35
+    },
+    {
+      "type": "glow",
+      "x": 2235,
+      "y": 40,
+      "width": 240,
+      "height": 120,
+      "color": "#FF4B4B",
+      "period": 1.4,
+      "alphaMin": 0.15,
+      "alphaMax": 0.55
+    },
+    {
+      "type": "glow",
+      "x": 1820,
+      "y": 372,
+      "width": 360,
+      "height": 220,
+      "color": "#8F1CF6",
+      "period": 2.6,
+      "alphaMin": 0.12,
+      "alphaMax": 0.38
+    }
+  ]
+}

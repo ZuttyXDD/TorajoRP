@@ -1,0 +1,21 @@
+
+{
+    "name": "Margo",
+    "description": "Margo, A moranguinho!",
+
+    "animation": {
+        "idle": "idle",
+        "idleFPS": 2,
+        "idleLoop": true
+    },
+
+    "physics": {
+        "gravity": 900,
+        "drag": true
+    },
+
+    "display": {
+        "scale": 0.8,
+        "flipX": false
+    }
+}

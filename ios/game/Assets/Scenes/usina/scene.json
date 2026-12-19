@@ -1,0 +1,89 @@
+{
+  "id": "usina",
+  "name": "Usina de Energia de Verade",
+  "description": "Usina Práxis: a fonte de energia do Reino de Verade",
+  "order": 3,
+  "image": "scene.png",
+  "floor": "floor.png",
+  "thumbnail": "thumb.png",
+  "width": 3840,
+  "height": 720,
+  "size": "grande",
+  "bounds": {
+    "left": 60,
+    "right": 3780,
+    "top": 0,
+    "bottom": 720
+  },
+  "spawn": {
+    "x": 700,
+    "y": 80
+  },
+  "camera": {
+    "startX": 0,
+    "lerp": 6,
+    "speed": 1100,
+    "edgePan": 130
+  },
+  "ambient": {
+    "backgroundColor": "#0B1D24"
+  },
+  "lore": "confirmado: usina da Liga Práxis, corredor, elevador para o andar do elemento, contenção do Algorithomus; original: geradores, painéis, passarela",
+  "interactives": [
+    {
+      "type": "travel",
+      "x": 205,
+      "y": 250,
+      "target": "praca",
+      "label": "Praça de Verade"
+    }
+  ],
+  "effects": [
+    {
+      "type": "glow",
+      "x": 2720,
+      "y": 360,
+      "width": 760,
+      "height": 640,
+      "color": "#B07BFF",
+      "period": 2.8,
+      "alphaMin": 0.18,
+      "alphaMax": 0.5
+    },
+    {
+      "type": "bubbles",
+      "x": 2560,
+      "y": 300,
+      "width": 320,
+      "height": 140,
+      "color": "#E2D0FF",
+      "count": 6,
+      "period": 3,
+      "alphaMin": 0.2,
+      "alphaMax": 0.6
+    },
+    {
+      "type": "sparks",
+      "x": 1840,
+      "y": 250,
+      "width": 120,
+      "height": 80,
+      "color": "#FFD27A",
+      "count": 3,
+      "period": 1.6,
+      "alphaMin": 0.5,
+      "alphaMax": 1
+    },
+    {
+      "type": "glow",
+      "x": 3510,
+      "y": 370,
+      "width": 480,
+      "height": 180,
+      "color": "#5CFFE1",
+      "period": 1.8,
+      "alphaMin": 0.05,
+      "alphaMax": 0.2
+    }
+  ]
+}

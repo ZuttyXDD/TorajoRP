@@ -1,0 +1,2 @@
+Adicione aqui uma pasta por personagem. Cada pasta deve conter Icon.png, CharacterInfo.json, CharacterAnimation.png e CharacterAnimation.xml.
+Nao existe personagem de exemplo neste ZIP.

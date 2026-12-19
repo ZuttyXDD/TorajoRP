@@ -1,0 +1,13 @@
+
+{
+  "name": "Anti-morazedo",
+  "description": "Uma camisa personalizada.",
+  "type": "shirt",
+  "image": "shirt.png",
+  "scale": 1.0,
+  "offset": {
+    "x": 0,
+    "y": 0
+  },
+  "layer": "above"
+}

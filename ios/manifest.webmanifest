@@ -1,0 +1,20 @@
+{
+  "id": "/ios/",
+  "name": "VeradePocket: iOS",
+  "short_name": "VeradePocket: iOS",
+  "description": "VeradePocket para iPhone",
+  "start_url": "/ios/game/index.html",
+  "scope": "/ios/",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#202124",
+  "orientation": "landscape",
+  "icons": [
+    {
+      "src": "/ios/favicon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
