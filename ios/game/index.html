@@ -18,6 +18,15 @@
 	<link rel="shortcut icon" type="image/png" href="./favicon.png">
 	
 	
+	<style>
+		#ios-install-guide { position: fixed; z-index: 999999; inset: 0; display: none; align-items: center; justify-content: center; padding: 22px; box-sizing: border-box; background: rgba(0,0,0,.82); font-family: Arial, sans-serif; color: #fff; }
+		#ios-install-guide .guide-card { width: min(520px, 100%); padding: 28px; box-sizing: border-box; border: 2px solid #8f1cf6; border-radius: 22px; background: #202124; box-shadow: 0 12px 50px #0009; text-align: center; }
+		#ios-install-guide h2 { margin: 0 0 16px; color: #fff; font-size: 26px; text-shadow: 0 0 8px #8f1cf6; }
+		#ios-install-guide p { line-height: 1.55; margin: 10px 0; }
+		#ios-install-guide .guide-button { margin-top: 18px; border: 2px solid #8f1cf6; border-radius: 14px; padding: 13px 24px; background: #69f5b0; color: #24132b; font-size: 16px; font-weight: 800; }
+		#ios-install-guide .guide-hint { color: #c9c2d0; font-size: 13px; }
+	</style>
+
 	<script type="text/javascript" src="./VeradePocket.js"></script>
 	
 	<script>
@@ -64,6 +73,30 @@
 	
 	<noscript>This webpage makes extensive use of JavaScript. Please enable JavaScript in your web browser to view this page.</noscript>
 	
+	<div id="ios-install-guide" role="dialog" aria-modal="true" aria-labelledby="ios-guide-title">
+		<div class="guide-card">
+			<h2 id="ios-guide-title">ADICIONAR À TELA DE INÍCIO</h2>
+			<p>Você já está na página do jogo! Para criar o ícone <strong>VeradePocket: iOS</strong>, toque em <strong>Compartilhar</strong> no Safari.</p>
+			<p>Depois escolha <strong>Adicionar à Tela de Início</strong> e confirme em <strong>Adicionar</strong>.</p>
+			<p class="guide-hint">Importante: faça isso nesta página do jogo, não volte à página de instalação. Assim o ícone abrirá diretamente o VeradePocket.</p>
+			<button class="guide-button" type="button" id="ios-guide-close">ENTENDI</button>
+		</div>
+	</div>
+	<script>
+		(function () {
+			var params = new URLSearchParams(window.location.search);
+			var guide = document.getElementById('ios-install-guide');
+			if (params.get('addToHomeScreen') === '1' && /iPhone/i.test(navigator.userAgent)) {
+				guide.style.display = 'flex';
+				document.getElementById('ios-guide-close').addEventListener('click', function () {
+					guide.style.display = 'none';
+					var cleanUrl = window.location.pathname;
+					history.replaceState({}, document.title, cleanUrl);
+				});
+			}
+		})();
+	</script>
+
 	<div id="openfl-content"></div>
 	
 	<script type="text/javascript">

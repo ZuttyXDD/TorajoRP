@@ -92,10 +92,9 @@
     button.disabled = false;
     button.textContent = "Preparar instalação";
     button.addEventListener("click", () => {
-      instructions.hidden = false;
-      instructions.scrollIntoView({behavior:"smooth", block:"start"});
-      button.textContent = "Siga as instruções abaixo";
-      button.disabled = true;
+      // iOS adiciona à Tela de Início a URL atualmente aberta.
+      // Abra o jogo primeiro para que o ícone salve a página do jogo, não esta página de instalação.
+      window.location.href = "game/index.html?addToHomeScreen=1";
     });
   } else {
     status.className = "device-status bad";
